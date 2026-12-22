@@ -1,0 +1,134 @@
+/* Global helpers that TrackMyRupee keeps inline in templates/base.html: Alpine cloak, standard action buttons, filter toggle. */
+/* PWA / Mobile Notch Safe Area Fixes */
+/* Alpine cloak and inline display helper */
+[x-cloak] { display: none !important; }
+[style*="display: none"] { display: none !important; }
+
+/* Global Standardized Action Button Styling (Cancel, Add, Edit, Delete) */
+.btn-action-cancel {
+    border-radius: 50rem !important;
+    padding: 0.5rem 1.4rem !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    background-color: rgba(0, 0, 0, 0.06) !important;
+    color: #1e293b !important;
+    border: none !important;
+    transition: all 0.2s ease-in-out !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.btn-action-cancel:hover, .btn-action-cancel:focus {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+    color: #0f172a !important;
+}
+[data-bs-theme="dark"] .btn-action-cancel {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f8f9fa !important;
+}
+[data-bs-theme="dark"] .btn-action-cancel:hover, [data-bs-theme="dark"] .btn-action-cancel:focus {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+.btn-action-primary {
+    border-radius: 50rem !important;
+    padding: 0.5rem 1.4rem !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    background-color: var(--color-secondary, #0F7657) !important;
+    color: #ffffff !important;
+    border: none !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+}
+.btn-action-primary:hover, .btn-action-primary:focus {
+    background-color: var(--color-secondary-dark, #0A5C42) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* no green glow around the primary button in either theme */
+[data-bs-theme="dark"] .btn-action-primary,
+[data-bs-theme="dark"] .btn-action-primary:hover,
+[data-bs-theme="dark"] .btn-action-primary:focus {
+    box-shadow: none !important;
+}
+
+.btn-action-danger {
+    border-radius: 50rem !important;
+    padding: 0.5rem 1.4rem !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    border: none !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.25) !important;
+}
+.btn-action-danger:hover, .btn-action-danger:focus {
+    background-color: #bb2d3b !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.35) !important;
+}
+
+.btn-action-outline {
+    border-radius: 50rem !important;
+    padding: 0.35rem 1.1rem !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    background-color: transparent !important;
+    color: var(--color-secondary, #0F7657) !important;
+    border: 1px solid var(--color-secondary, #0F7657) !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
+.btn-action-outline:hover, .btn-action-outline:focus {
+    background-color: rgba(15, 118, 87, 0.1) !important;
+    color: var(--color-secondary, #0F7657) !important;
+    border-color: var(--color-secondary, #0F7657) !important;
+}
+[data-bs-theme="dark"] .btn-action-outline {
+    color: #34d399 !important;
+    border-color: #34d399 !important;
+}
+[data-bs-theme="dark"] .btn-action-outline:hover, [data-bs-theme="dark"] .btn-action-outline:focus {
+    background-color: rgba(52, 211, 153, 0.15) !important;
+    color: #6ee7b7 !important;
+    border-color: #6ee7b7 !important;
+}
+.filter-toggle-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    border: 1px solid var(--bs-border-color) !important;
+    background: transparent !important;
+    color: var(--bs-secondary-color, var(--bs-secondary)) !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+.filter-toggle-btn:hover {
+    background: var(--bs-tertiary-bg) !important;
+    color: var(--bs-body-color) !important;
+}
+.filter-toggle-btn[aria-expanded="true"] {
+    background: rgba(var(--bs-primary-rgb), 0.1) !important;
+    color: var(--bs-primary) !important;
+    border-color: rgba(var(--bs-primary-rgb), 0.3) !important;
+    box-shadow: none !important;
+}
