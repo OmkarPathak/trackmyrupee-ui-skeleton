@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Page patterns | MyApp</title>
+    <meta name="description" content="Replace with a one-sentence description of this page.">
     <meta name="theme-color" content="#0F7657">
     <link rel="icon" href="img/favicon.ico">
     <script>
@@ -26,7 +27,7 @@
     <script src="js/config.js"></script>
     <script src="js/layout.js"></script>
 
-    <main class="container pt-2 pt-lg-4 pb-4 flex-grow-1">
+    <main id="main" tabindex="-1" class="container pt-2 pt-lg-4 pb-4 flex-grow-1">
         <div class="main-content-container">
             <div class="page-header">
                 <div><h1>Page patterns</h1><p>Copy these blocks into new pages. Plain HTML with classes from <code>css/patterns.css</code>.</p></div>
@@ -39,16 +40,17 @@
                     <div class="page-actions"><button class="btn btn-action-outline"><i class="bi bi-download me-1"></i>Export</button><button class="btn btn-action-primary"><i class="bi bi-plus-lg me-1"></i>Add expense</button></div>
                 </div>
                 <div class="filter-bar">
-                    <div class="filter-search input-group"><span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span><input class="form-control border-start-0" placeholder="Search" id="pt-search"></div>
-                    <div class="tmr-chip-row" id="pt-chips"><button class="tmr-chip active" data-f="all">All</button><button class="tmr-chip" data-f="food">Food</button><button class="tmr-chip" data-f="bills">Bills</button><button class="tmr-chip" data-f="travel">Travel</button></div>
+                    <div class="filter-search input-group"><span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search" aria-hidden="true"></i></span><input class="form-control border-start-0" placeholder="Search" id="pt-search" aria-label="Search expenses" type="search"></div>
+                    <div class="tmr-chip-row" id="pt-chips" role="group" aria-label="Filter by category"><button type="button" class="tmr-chip active" aria-pressed="true" data-f="all">All</button><button type="button" class="tmr-chip" aria-pressed="false" data-f="food">Food</button><button type="button" class="tmr-chip" aria-pressed="false" data-f="bills">Bills</button><button type="button" class="tmr-chip" aria-pressed="false" data-f="travel">Travel</button></div>
                 </div>
+                <div class="visually-hidden" role="status" id="pt-count"></div>
                 <div id="pt-list">
                     <div class="list-row" data-c="food"><div class="list-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cup-hot"></i></div><div class="list-main"><div class="list-title">Groceries</div><div class="list-meta">22 Dec · Food</div></div><div class="fw-semibold text-danger">−₹2,350</div></div>
                     <div class="list-row" data-c="bills"><div class="list-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-lightning-charge"></i></div><div class="list-main"><div class="list-title">Electricity bill</div><div class="list-meta">20 Dec · Bills</div></div><div class="fw-semibold text-danger">−₹1,820</div></div>
                     <div class="list-row" data-c="travel"><div class="list-icon bg-info bg-opacity-10 text-info"><i class="bi bi-train-front"></i></div><div class="list-main"><div class="list-title">Metro card</div><div class="list-meta">18 Dec · Travel</div></div><div class="fw-semibold text-danger">−₹500</div></div>
                     <div class="list-row" data-c="food"><div class="list-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cup-hot"></i></div><div class="list-main"><div class="list-title">Dinner out</div><div class="list-meta">17 Dec · Food</div></div><div class="fw-semibold text-danger">−₹1,150</div></div>
                 </div>
-                <div class="empty-state d-none" id="pt-empty-filter"><div class="empty-icon"><i class="bi bi-funnel"></i></div><h2>No matches</h2><p>Try a different search or clear the filters.</p></div>
+                <div class="empty-state d-none" id="pt-empty-filter"><div class="empty-icon"><i class="bi bi-funnel"></i></div><h2>No matches</h2><p>Try a different search or clear the filters.</p><button class="btn btn-action-outline" id="pt-clear" type="button">Clear filters</button></div>
             </div></div>
 
             <h2 class="h5 fw-bold mb-3">2. Empty state</h2>
@@ -72,7 +74,7 @@
             <h2 class="h5 fw-bold mb-3">4. Confirm delete + toast on a list row</h2>
             <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
                 <div class="list-row" id="pt-row"><div class="list-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-arrow-repeat"></i></div><div class="list-main"><div class="list-title">Netflix</div><div class="list-meta">Monthly · ₹649</div></div>
-                    <button class="btn btn-sm btn-outline-secondary" id="pt-del" data-confirm="Delete the Netflix subscription? This cannot be undone." data-confirm-title="Delete subscription"><i class="bi bi-trash"></i></button></div>
+                    <button class="btn btn-sm btn-outline-secondary" id="pt-del" data-confirm="Delete the Netflix subscription? This cannot be undone." data-confirm-title="Delete subscription" aria-label="Delete Netflix subscription"><i class="bi bi-trash" aria-hidden="true"></i></button></div>
             </div></div>
 
         </div>
@@ -89,9 +91,11 @@
                 var n = 0, s = q.value.toLowerCase();
                 rows.forEach(function (r) { var ok = (f === 'all' || r.dataset.c === f) && r.textContent.toLowerCase().indexOf(s) >= 0; r.classList.toggle('d-none', !ok); if (ok) n++; });
                 document.getElementById('pt-empty-filter').classList.toggle('d-none', n > 0);
+                document.getElementById('pt-count').textContent = n + (n === 1 ? ' result' : ' results');
             }
-            chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); f = c.dataset.f; apply(); }); });
+            chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); f = c.dataset.f; apply(); }); });
             q.addEventListener('input', apply);
+            document.getElementById('pt-clear').addEventListener('click', function () { q.value = ''; f = 'all'; chips.forEach(function (x) { x.classList.toggle('active', x.dataset.f === 'all'); x.setAttribute('aria-pressed', x.dataset.f === 'all' ? 'true' : 'false'); }); apply(); q.focus(); });
             document.getElementById('pt-load').addEventListener('click', function () {
                 var s = document.getElementById('pt-skel'), r = document.getElementById('pt-real'); s.classList.remove('d-none'); r.classList.add('d-none');
                 setTimeout(function () { s.classList.add('d-none'); r.classList.remove('d-none'); }, 2000);

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Page not found | MyApp</title>
+    <meta name="description" content="Replace with a one-sentence description of this page.">
+    <meta name="theme-color" content="#0F7657">
+    <link rel="icon" href="img/favicon.ico">
+    <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fonts.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/patterns.css">
+    <link rel="stylesheet" href="css/public.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <script src="js/config.js"></script>
+    <div id="public-nav"></div>
+
+    <main id="main" tabindex="-1" class="flex-grow-1 d-flex align-items-center">
+        <div class="container py-5"><div class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
+            <p class="text-secondary fw-semibold mb-1">Error 404</p>
+            <h1 class="h2 fw-bold">We couldn't find that page</h1>
+            <p>The link may be broken, or the page may have moved.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2"><a href="landing.html" class="btn btn-action-primary">Go to the home page</a><a href="index.html" class="btn btn-action-cancel">Open the app</a></div>
+        </div></div>
+    </main>
+
+    <div id="public-footer"></div>
+    <script src="js/public-layout.js"></script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

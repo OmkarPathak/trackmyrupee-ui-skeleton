@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>MyApp | Public landing page</title>
+    <meta name="description" content="Replace with a one-sentence description of this page.">
     <meta name="theme-color" content="#0F7657">
     <link rel="icon" href="img/favicon.ico">
     <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
@@ -15,13 +16,14 @@
     <link rel="stylesheet" href="css/public.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <a class="skip-link" href="#main">Skip to main content</a>
     <script src="js/config.js"></script>
     <div id="public-nav"></div>
 
-    <main class="flex-grow-1">
+    <main id="main" tabindex="-1" class="flex-grow-1">
         <section class="pub-hero text-center">
             <div class="container">
-                <span class="pub-eyebrow">Your tagline here</span>
+                <p class="pub-eyebrow">Your tagline here</p>
                 <h1 class="pub-title">A headline that says <em>what you do</em></h1>
                 <p class="pub-lede">One or two sentences that explain the product to a stranger. Keep it plain and specific.</p>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -70,5 +72,6 @@
     <div id="public-footer"></div>
     <script src="js/public-layout.js"></script>
     <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

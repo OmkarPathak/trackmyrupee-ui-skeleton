@@ -10,6 +10,10 @@
       i.classList.toggle('bi-sun-fill', t === 'dark');
       i.classList.toggle('bi-moon-stars-fill', t !== 'dark');
     });
+    document.querySelectorAll('.theme-toggle-btn').forEach(function (b) {
+      if (b.dataset.iconOnly) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    });
   }
   window.addEventListener('DOMContentLoaded', function () {
     updateIcon(document.documentElement.getAttribute('data-bs-theme'));

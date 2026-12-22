@@ -1,10 +1,10 @@
 /* Auth pages (login, sign up, forgot password): split layout with a dark marketing panel and the form card.
-   Copied from TrackMyRupee's account/auth_base.html. Auth pages always use the light theme. */
+   Copied from TrackMyRupee's account/auth_base.html. Supports light and dark (follows the saved theme). */
 
 body {
     font-family: 'Inter', 'DM Sans', sans-serif;
-    background-color: #ffffff;
-    color: #1a1a18;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
     overflow-x: hidden;
     margin: 0;
 }
@@ -44,8 +44,8 @@ body {
     justify-content: center;
     align-items: center;
     padding: 4rem 3rem 2rem 3rem;
-    background-color: #ffffff;
-    color: #1a1a18;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
     min-height: 100vh;
 }
 
@@ -62,6 +62,7 @@ body {
 }
 
 .marketing-headline {
+    color: #fff;
     font-family: 'Instrument Serif', sans-serif;
     font-size: 3rem; /* Reduced from 3.5rem */
     font-weight: 700;
@@ -87,18 +88,18 @@ body {
     font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-.auth-card h2 {
+.auth-card h1, .auth-card h2 {
     font-family: 'DM Sans', 'Inter', sans-serif;
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: var(--tmr-ink-900, #1a1a18);
+    color: var(--bs-body-color);
 }
 
 .form-label {
     font-family: 'DM Sans', 'Inter', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--tmr-ink-900, #1a1a18);
+    color: var(--bs-body-color);
 }
 
 .form-control-xl {
@@ -106,9 +107,9 @@ body {
     padding: 0.85rem 1rem 0.85rem 2.5rem;
     font-size: 1rem;
     border-radius: 12px;
-    border: 1px solid var(--tmr-surface-3, #EBEBEA);
-    background-color: #ffffff;
-    color: var(--tmr-ink-900, #1a1a18);
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
     transition: all 0.2s ease;
 }
 .form-control-xl:focus {
@@ -174,8 +175,8 @@ body {
 
 @media (max-width: 991.98px) {
     html, body {
-        background-color: #ffffff !important;
-        color: #1a1a18 !important;
+        background-color: var(--bs-body-bg) !important;
+        color: var(--bs-body-color) !important;
     }
     input,
     select,
@@ -190,8 +191,8 @@ body {
     }
     .auth-container,
     .auth-form-side {
-        background-color: #ffffff !important;
-        color: #1a1a18 !important;
+        background-color: var(--bs-body-bg) !important;
+        color: var(--bs-body-color) !important;
         padding: 1.5rem 1.25rem 2rem 1.25rem;
         min-height: 100vh;
         justify-content: center;
@@ -219,7 +220,20 @@ body {
         height: 56px;
         border-radius: 10px;
     }
-    .auth-card h2 {
+    .auth-card h1, .auth-card h2 {
         font-size: 1.35rem !important;
     }
 }
+
+/* Dark theme: the form side follows the theme; the marketing panel stays the brand ink colour */
+[data-bs-theme="dark"] .auth-form-side { background-color: var(--bs-body-bg); }
+[data-bs-theme="dark"] .auth-marketing-side { background-color: #0f0f0e; border-right: 1px solid rgba(255,255,255,.08); }
+[data-bs-theme="dark"] .auth-card a:not(.btn) { color: #5DCAA5; }
+[data-bs-theme="dark"] .auth-card a:not(.btn):hover { color: #8be0c2; }
+[data-bs-theme="dark"] .form-control-xl { background-color: var(--color-background, #151513); border-color: var(--color-control-border, #77746B); }
+[data-bs-theme="dark"] .auth-card .btn-action-cancel .bi-google { color: #5DCAA5 !important; }
+.auth-card .invalid-feedback { font-size: .85rem; }
+.auth-card .text-muted, .auth-card .form-check-label { color: var(--bs-secondary-color) !important; }
+/* The error message and red border already say "invalid"; Bootstrap's extra icon would sit under the Show/Hide button */
+.form-control-xl.is-invalid, .form-control-xl.is-invalid:focus { background-image: none; padding-right: 1rem; }
+.form-control-xl.is-invalid:has(+ [data-pw-toggle]) { padding-right: 5.5rem; }

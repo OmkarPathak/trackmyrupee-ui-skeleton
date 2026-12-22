@@ -31,7 +31,7 @@
     var tone = opts.tone || 'success', ms = opts.ms == null ? 4000 : opts.ms, timer;
     var el = document.createElement('div');
     el.className = 'tmr-toast tmr-toast--' + tone;
-    el.setAttribute('role', 'alert');
+    el.setAttribute('role', tone === 'danger' || tone === 'warning' ? 'alert' : 'status');
     var icon = document.createElement('span'); icon.className = 'tmr-toast__icon'; icon.setAttribute('aria-hidden', 'true');
     icon.innerHTML = '<i class="bi bi-' + (ICONS[tone] || ICONS.info) + '"></i>'; el.appendChild(icon);
     var msg = document.createElement('span'); msg.className = 'tmr-toast__msg'; msg.textContent = message; msg.title = message; el.appendChild(msg);
@@ -43,7 +43,8 @@
     }
     var x = document.createElement('button'); x.type = 'button'; x.className = 'tmr-toast__x'; x.setAttribute('aria-label', 'Close');
     x.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>'; x.addEventListener('click', dismiss); el.appendChild(x);
-    region().appendChild(el);
+    var r = region(); while (r.children.length >= 4) r.removeChild(r.firstChild);   // never stack more than four
+    r.appendChild(el);
     if (ms > 0) {
       timer = setTimeout(dismiss, ms);
       el.addEventListener('mouseenter', function () { clearTimeout(timer); });
@@ -53,12 +54,12 @@
   }
 
   /* ---------- Confirm dialog ---------- */
-  var modalEl, modal, resolver;
+  var modalEl, modal, resolver, opener;
   function ensureModal() {
     if (modalEl) return;
     document.body.insertAdjacentHTML('beforeend',
       '<div class="modal fade" id="uiConfirmModal" tabindex="-1" aria-labelledby="uiConfirmTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow rounded-4">' +
-      '<div class="modal-header border-bottom-0 pb-0"><h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="uiConfirmTitle"><i class="bi bi-exclamation-triangle-fill text-danger" id="uiConfirmIcon"></i><span></span></h5>' +
+      '<div class="modal-header border-bottom-0 pb-0"><h2 class="modal-title h5 fw-bold d-flex align-items-center gap-2" id="uiConfirmTitle"><i class="bi bi-exclamation-triangle-fill text-danger" id="uiConfirmIcon"></i><span></span></h2>' +
       '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>' +
       '<div class="modal-body py-3"><p class="mb-0 text-secondary" id="uiConfirmBody"></p></div>' +
       '<div class="modal-footer border-top-0 pt-2 pb-3"><button type="button" class="btn btn-action-cancel" data-bs-dismiss="modal" id="uiConfirmCancel">Cancel</button>' +
@@ -66,7 +67,9 @@
     modalEl = document.getElementById('uiConfirmModal');
     modal = bootstrap.Modal.getOrCreateInstance(modalEl);
     document.getElementById('uiConfirmOk').addEventListener('click', function () { var r = resolver; resolver = null; if (r) r(true); modal.hide(); });
-    modalEl.addEventListener('hidden.bs.modal', function () { var r = resolver; resolver = null; if (r) r(false); });
+    // Destructive by default, so the safe choice (Cancel) has the focus when the dialog opens
+    modalEl.addEventListener('shown.bs.modal', function () { document.getElementById('uiConfirmCancel').focus(); });
+    modalEl.addEventListener('hidden.bs.modal', function () { var r = resolver; resolver = null; if (r) r(false); if (opener && opener.focus && document.contains(opener)) opener.focus(); opener = null; });
   }
   function confirmDialog(o) {
     o = o || {}; ensureModal();
@@ -76,9 +79,10 @@
     var ok = document.getElementById('uiConfirmOk');
     ok.textContent = o.confirmLabel || 'Delete';
     ok.classList.toggle('btn-action-danger', !calm); ok.classList.toggle('btn-action-primary', calm);
-    var icon = document.getElementById('uiConfirmIcon');
+    var icon = document.getElementById('uiConfirmIcon'); icon.setAttribute('aria-hidden', 'true');
     icon.className = 'bi ' + (calm ? 'bi-question-circle-fill text-primary' : 'bi-exclamation-triangle-fill text-danger');
     document.getElementById('uiConfirmCancel').textContent = o.cancelLabel || 'Cancel';
+    opener = document.activeElement;   // put focus back here when the dialog closes
     return new Promise(function (resolve) { resolver = resolve; modal.show(); });
   }
 

@@ -7,7 +7,7 @@ A **no-build, static HTML/CSS/JS starter** carrying the TrackMyRupee design lang
 ![Desktop](docs/screenshots/desktop-light.png)
 ![Mobile](docs/screenshots/mobile-light.png)
 
-More: [login](docs/screenshots/auth-login.png) · [sign up (mobile)](docs/screenshots/auth-signup-mobile.png) · [public landing](docs/screenshots/public-landing.png) · [style guide](docs/screenshots/styleguide-light.png) · [page patterns](docs/screenshots/patterns-light.png) · [toasts](docs/screenshots/styleguide-toasts.png) · [confirm dialog](docs/screenshots/styleguide-confirm.png) · [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
+More: [dark login](docs/screenshots/auth-login-dark.png) · [form errors](docs/screenshots/auth-login-error.png) · [dark landing](docs/screenshots/public-landing-dark.png) · [404](docs/screenshots/public-404.png) · [login](docs/screenshots/auth-login.png) · [sign up (mobile)](docs/screenshots/auth-signup-mobile.png) · [public landing](docs/screenshots/public-landing.png) · [style guide](docs/screenshots/styleguide-light.png) · [page patterns](docs/screenshots/patterns-light.png) · [toasts](docs/screenshots/styleguide-toasts.png) · [confirm dialog](docs/screenshots/styleguide-confirm.png) · [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
 
 ---
 
@@ -36,14 +36,47 @@ Then, in this order:
 
 | Page | What it is |
 |---|---|
-| `login.html`, `signup.html`, `forgot-password.html` | Split layout: dark marketing panel (desktop only) + form card, with show/hide password. Always light theme, as in TrackMyRupee. Forms are static: wire `action`/`method` to your backend. |
+| `login.html`, `signup.html`, `forgot-password.html` | Split layout: dark marketing panel (desktop only) + form card, with show/hide password. Light and dark. Forms are static: wire `action`/`method` to your backend. |
 | `landing.html` | Public page: top bar, hero, feature cards, pricing, closing CTA, footer. |
+| `404.html` | Not-found page (point your host's 404 at it). |
 
 Edit the content in **`js/config.js`**:
 - `public`: logo, top-bar links, Login / Start Free buttons, footer columns and footnote (rendered by `js/public-layout.js`).
 - `auth`: headline, sub-headline, bullet points and proof line for the marketing panel (rendered by `js/auth-layout.js`).
 
 To make another public page (pricing, about, ...), copy `landing.html`, keep `<div id="public-nav">` / `<div id="public-footer">` and the `config.js` + `public-layout.js` scripts, and replace the `<main>` sections. Section styles (`.pub-hero`, `.pub-card`, ...) are in `css/public.css`. Auth styles are in `css/auth.css`.
+
+## Accessibility, UX and dark theme
+
+**Standard:** built to WCAG 2.2 AA. Checked with axe-core on every page in light and dark, desktop and phone, plus open menus, dialogs and sheets; keyboard flow checked by script.
+
+| Area | What's in place |
+|---|---|
+| Keyboard | "Skip to main content" link; visible focus ring everywhere; ⌘K / Ctrl K finder; Escape closes dialogs, sheets and the public mobile menu; focus returns to the trigger after a dialog; the confirm dialog opens focused on **Cancel** |
+| Screen readers | One `<main>`, labelled `<nav>`/`<aside>` landmarks, one `<h1>` per page, `aria-current="page"` on the active nav item, decorative icons hidden, icon-only buttons labelled, toasts announced (`status` / `alert`), live result count on filters, closed mobile menu is `inert` |
+| Forms | Real `<label>`s, `autocomplete` tokens, inline errors linked with `aria-describedby` + `aria-invalid`, first error gets focus, loading state on submit (`js/auth.js`) |
+| Contrast | Text and controls ≥ 4.5:1 in both themes (a few TrackMyRupee shades were darkened; see the end of `css/base.css`) |
+| Motion | `prefers-reduced-motion` turns off slides, shimmer and smooth scrolling |
+| Dark theme | Every page and component: shell, sheets, dialogs, toasts, forms, tables, badges, auth pages, landing, 404. Toggle from the user menu (app), the sun/moon button (public and auth pages). Saved in `localStorage`; light is the default |
+| UX | Empty, no-results and loading states; "Clear filters"; max 4 toasts; undo action on toasts; 404 page; anchors clear the sticky header |
+
+### Re-check after your changes
+
+```bash
+npm install && npx playwright install chromium
+python3 -m http.server 8000 &      # serve the folder
+npm run a11y                        # axe on every page, both themes, desktop + phone, menus/sheets/dialogs open
+```
+
+It exits non-zero if anything is found. One result is expected: the mobile bottom bar's contrast is reported while a sheet is open, because it is measured through the sheet's dimmed backdrop (the bar is inert then and passes when visible).
+
+### Checklist for every new page
+
+1. `<body data-page="…">`, one `<main id="main" tabindex="-1">`, one `<h1>`, headings in order.
+2. Icon-only buttons get `aria-label`; decorative icons `aria-hidden="true"` (the shell does this for you).
+3. Inputs have a `<label for>`; use `js/auth.js`-style errors (`aria-describedby`, `aria-invalid`).
+4. Never rely on colour alone; use the `text-*-emphasis` / `badge-soft-*` classes (contrast-safe) instead of raw `text-success` on tinted backgrounds.
+5. Test the page in dark mode and with the keyboard only; run `npm run a11y`.
 
 ## Style guide & page patterns (open these first)
 
@@ -139,6 +172,7 @@ For the page body, the layout is:
 index.html, *.html      Home (sample content) and stub pages, one per nav item
 login.html, signup.html, forgot-password.html   Auth pages
 landing.html            Public landing page
+404.html                Not-found page
 styleguide.html         Tokens + component reference
 patterns.html           Copy-paste page patterns
 page-template.html      Copy this for new pages
@@ -149,6 +183,7 @@ js/app.js               Light/dark theme toggle
 js/ui.js                Toasts, confirm dialog, button loading state
 js/public-layout.js     Renders the public top bar, mobile menu and footer
 js/auth-layout.js       Fills the auth pages' marketing panel
+js/auth.js              Accessible inline validation + loading state for auth forms
 js/password-toggle.js   Show/hide password
 css/style.css           TrackMyRupee design system (tokens, components, dark mode)
 css/base.css            Action buttons and global helpers
@@ -159,6 +194,7 @@ css/metric_card.css     Metric card styles
 css/toasts.css          Toast styles
 vendor/                 Bootstrap, Bootstrap Icons, fonts (self-hosted)
 img/                    Logo and favicon
+scripts/a11y-check.js   Automated accessibility check (npm run a11y)
 docs/screenshots/       Reference screenshots
 ```
 

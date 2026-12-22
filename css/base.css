@@ -132,3 +132,31 @@
     border-color: rgba(var(--bs-primary-rgb), 0.3) !important;
     box-shadow: none !important;
 }
+
+/* ---- Accessibility & robustness additions (skeleton) ---- */
+/* Skip link: first thing a keyboard user tabs to */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 20001; padding: .6rem 1rem; border-radius: .6rem; background: #1a1a18; color: #fff;
+  font-weight: 600; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus, .skip-link:focus-visible { transform: none; outline: 2px solid #5DCAA5; outline-offset: 2px; color: #fff; }
+main:focus { outline: none; }
+/* Inactive mobile bar labels: 4.5:1 on the cream page (the original grey is 3.9:1) */
+.mobile-nav-item:not(.active) { color: #5c6675; }
+/* Inline code: readable pink on cream */
+code { color: #a61e63; }
+[data-bs-theme="dark"] code { color: #f0a3c8; }
+/* Icon-only theme switch used on the public and auth pages */
+.theme-fab { position: fixed; top: 14px; right: 14px; z-index: 1030; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--bs-border-color); border-radius: 50%; background: var(--bs-body-bg); color: var(--bs-body-color); }
+.theme-fab:hover { background: var(--bs-tertiary-bg); }
+/* Respect "reduce motion": no slides, shimmer or fades */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Dark theme: Bootstrap's emphasis and outline-primary colours must be the light accent, not the dark-green used on light */
+html[data-bs-theme="dark"], html[data-bs-theme="dark"] body { --bs-primary-text-emphasis: #8be0c2; }
+html[data-bs-theme="dark"] .btn-outline-primary { color: #5DCAA5; border-color: #5DCAA5; --bs-btn-color: #5DCAA5; --bs-btn-border-color: #5DCAA5; --bs-btn-hover-color: #0b1510; --bs-btn-hover-bg: #5DCAA5; --bs-btn-hover-border-color: #5DCAA5; --bs-btn-active-color: #0b1510; --bs-btn-active-bg: #8be0c2; --bs-btn-active-border-color: #8be0c2; }
+/* Soft badges on the highlighted sidebar row: a shade darker so they clear 4.5:1 (were 4.4:1) */
+html[data-bs-theme="light"] .sidebar .nav-link.active .badge-soft-info { color: #075985 !important; }
+html[data-bs-theme="light"] .sidebar .nav-link.active .badge-soft-danger { color: #9f1239 !important; }
+html[data-bs-theme="dark"] .sidebar .nav-link.active .badge-soft-danger { color: #fca5a5 !important; }

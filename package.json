@@ -1,0 +1,10 @@
+{
+  "name": "ui-skeleton",
+  "private": true,
+  "description": "Static UI boilerplate based on the TrackMyRupee design system",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "a11y": "node scripts/a11y-check.js http://localhost:8000"
+  },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.49.0" }
+}

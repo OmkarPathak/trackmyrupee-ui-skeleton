@@ -1,69 +1,77 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Create account | MyApp</title>
+    <meta name="description" content="Create a free account.">
     <meta name="theme-color" content="#0F7657">
     <link rel="icon" href="img/favicon.ico">
+    <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
     <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="stylesheet" href="vendor/fonts.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/toasts.css">
     <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <button type="button" class="theme-fab theme-toggle-btn" data-icon-only="1" aria-label="Switch to dark theme"><i class="bi bi-moon-stars-fill theme-icon-active" aria-hidden="true"></i></button>
     <!-- Split layout: dark marketing panel (desktop only) + form. Panel text comes from APP.auth in js/config.js -->
     <div class="container-fluid p-0 auth-container"><div class="row g-0">
-        <div class="col-lg-6 auth-marketing-side d-none d-lg-flex">
-            <a href="landing.html" class="text-decoration-none"><img data-app-logo src="img/logo.svg" alt="" class="auth-logo shadow-lg"></a>
-            <h1 class="marketing-headline" id="auth-headline"></h1>
+        <aside class="col-lg-6 auth-marketing-side d-none d-lg-flex" aria-label="About this app">
+            <a href="landing.html" class="text-decoration-none" aria-label="Home"><img data-app-logo src="img/logo.svg" alt="" class="auth-logo shadow-lg"></a>
+            <p class="marketing-headline" id="auth-headline"></p>
             <p class="marketing-subheadline" id="auth-subheadline"></p>
             <ul class="list-unstyled mt-3 mb-0" id="auth-points"></ul>
             <div class="mt-4 d-flex align-items-center gap-3 opacity-75"><span class="small fw-medium" id="auth-proof"></span></div>
-        </div>
-        <div class="col-lg-6 auth-form-side position-relative">
-            <div class="position-absolute top-0 start-0 p-4 d-none d-lg-block"><a href="landing.html" class="text-decoration-none text-muted small fw-medium d-flex align-items-center gap-2 back-link"><i class="bi bi-arrow-left"></i> Back to Site</a></div>
+        </aside>
+        <main id="main" tabindex="-1" class="col-lg-6 auth-form-side position-relative">
+            <div class="position-absolute top-0 start-0 p-4 d-none d-lg-block"><a href="landing.html" class="text-decoration-none text-muted small fw-medium d-flex align-items-center gap-2 back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Site</a></div>
             <div class="auth-card">
-                <a href="landing.html" class="d-lg-none d-flex align-items-center gap-2 text-decoration-none mb-4 auth-mobile-brand"><img data-app-logo src="img/logo.svg" alt="" aria-hidden="true" width="32" height="32" class="rounded-3"><span class="fw-bold fs-5" data-app-name style="color: var(--tmr-ink-900, #1a1a18);"></span></a>
-                <div class="mb-4"><h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Create your account</h2>
+                <a href="landing.html" class="d-lg-none d-flex align-items-center gap-2 text-decoration-none mb-4 auth-mobile-brand"><img data-app-logo src="img/logo.svg" alt="" aria-hidden="true" width="32" height="32" class="rounded-3"><span class="fw-bold fs-5" data-app-name style="color: var(--bs-body-color);"></span></a>
+                <div class="mb-4"><h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">Create your account</h1>
                     <p class="text-muted small mb-0">Already have one? <a href="login.html" class="text-decoration-none fw-medium">Sign in.</a></p></div>
                 <form class="needs-validation" novalidate>
-                <div class="mb-3">
-                    <label for="name" class="form-label">Name</label>
-                    <div class="position-relative">
-                        <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-person"></i></span>
-                        <input type="text" id="name" name="name" placeholder="Your name" class="form-control form-control-xl ps-5" required>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <div class="position-relative">
+                            <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-person" aria-hidden="true"></i></span>
+                            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" class="form-control form-control-xl ps-5" required data-error="Enter your name.">
+                        </div>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <div class="position-relative">
-                        <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-envelope"></i></span>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" class="form-control form-control-xl ps-5" required>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="position-relative">
+                            <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" class="form-control form-control-xl ps-5" required data-error="Enter a valid email address.">
+                        </div>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <div class="position-relative">
-                        <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-lock"></i></span>
-                        <input type="password" id="password" name="password" placeholder="Choose a password" class="form-control form-control-xl ps-5" required>
-                        <button type="button" class="btn position-absolute top-50 end-0 translate-middle-y px-3 py-2 text-muted small border-0" data-pw-toggle aria-pressed="false" data-show="Show" data-hide="Hide" data-show-label="Show password" data-hide-label="Hide password" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i> <span class="pw-toggle-label">Show</span></button>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="position-relative">
+                            <span class="position-absolute grow-0 top-50 start-0 translate-middle-y ps-3 text-muted opacity-50"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="password" name="password" placeholder="Choose a password" autocomplete="new-password" class="form-control form-control-xl ps-5" required data-error="Choose a password.">
+                            <button type="button" class="btn position-absolute top-50 end-0 translate-middle-y px-3 py-2 text-muted small border-0" data-pw-toggle aria-pressed="false" data-show="Show" data-hide="Hide" data-show-label="Show password" data-hide-label="Hide password" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i> <span class="pw-toggle-label">Show</span></button>
+                        </div>
                     </div>
-                </div>
-                    <div class="form-check mb-4"><input type="checkbox" id="terms" class="form-check-input" required><label for="terms" class="form-check-label small text-muted">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label></div>
+                    <div class="form-check mb-4"><input type="checkbox" id="terms" class="form-check-input" required data-error="Please accept the Terms and Privacy Policy to continue."><label for="terms" class="form-check-label small">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label></div>
                     <div class="d-flex flex-wrap gap-2 mb-4"><button class="btn btn-action-primary" type="submit">Create account</button></div>
-                    <div class="position-relative my-4"><hr class="text-muted opacity-25"><span class="position-absolute top-50 start-50 translate-middle px-3 text-muted small" style="background: var(--bs-body-bg);">or</span></div>
-                    <a href="#" class="btn btn-action-cancel"><i class="bi bi-google me-2 text-primary"></i> Continue with Google</a>
+                    <div class="position-relative my-4" role="separator"><hr class="text-muted opacity-25"><span class="position-absolute top-50 start-50 translate-middle px-3 text-muted small" style="background: var(--bs-body-bg);">or</span></div>
+                    <a href="#" class="btn btn-action-cancel"><i class="bi bi-google me-2 text-primary" aria-hidden="true"></i> Continue with Google</a>
                 </form>
             </div>
-        </div>
+        </main>
     </div></div>
     <script src="js/config.js"></script>
     <script src="js/auth-layout.js"></script>
     <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/password-toggle.js"></script>
-    <script>document.querySelectorAll("form.needs-validation").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); }); });</script>
+    <script src="js/auth.js"></script>
+
 </body>
 </html>

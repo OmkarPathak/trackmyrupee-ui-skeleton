@@ -20,3 +20,19 @@
 .pub-list { margin-bottom: 1.5rem; }
 .pub-list li { padding: .3rem 0; }
 .pub-list i { color: var(--color-secondary, #0F7657); margin-right: .4rem; }
+
+/* Anchors land below the sticky top bar; smooth scroll unless the person asked for reduced motion */
+html { scroll-padding-top: 84px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* The off-screen mobile menu must not be reachable by keyboard or screen reader while closed */
+.mobile-menu:not(.active) { visibility: hidden; transition: transform .4s cubic-bezier(.16,1,.3,1), visibility 0s linear .4s; }
+.mobile-menu.active { visibility: visible; }
+/* Theme switch in the public top bar */
+.landing-nav .theme-toggle-btn { font-size: 1.1rem; line-height: 1; }
+/* Dark theme: brand green text becomes the lighter accent so it keeps 4.5:1 on dark surfaces */
+[data-bs-theme="dark"] .pub-eyebrow, [data-bs-theme="dark"] .pub-proof li, [data-bs-theme="dark"] .pub-icon { color: #5DCAA5; }
+[data-bs-theme="dark"] .pub-title em, [data-bs-theme="dark"] .pub-list i { color: #5DCAA5; }
+[data-bs-theme="dark"] .pub-card { background: var(--color-surface, #1E1E1B); border-color: var(--color-border, #34342F); }
+[data-bs-theme="dark"] .pub-section--alt { background: var(--color-surface, #1E1E1B); }
+[data-bs-theme="dark"] .pub-card--featured { border-color: #5DCAA5; box-shadow: 0 8px 28px rgba(93, 202, 165, .12); }
+[data-bs-theme="dark"] .pub-eyebrow, [data-bs-theme="dark"] .pub-proof li, [data-bs-theme="dark"] .pub-icon { background: rgba(93, 202, 165, .12); border-color: rgba(93, 202, 165, .3); }

@@ -14,7 +14,7 @@
 
   /* ---------- Desktop sidebar ---------- */
   function sideLink(i, extra) {
-    return '<a href="' + i.href + '" class="nav-link d-flex align-items-center gap-3 rounded-3' + (extra || '') + (i.id === page ? ' active' : '') + '" title="' + esc(i.label) + '">' +
+    return '<a href="' + i.href + '" class="nav-link d-flex align-items-center gap-3 rounded-3' + (extra || '') + (i.id === page ? ' active' : '') + '" title="' + esc(i.label) + '"' + (i.id === page ? ' aria-current="page"' : '') + '>' +
       '<i class="bi bi-' + i.icon + ' fs-5"></i><span class="nav-text">' + esc(i.label) + '</span>' +
       (i.badge ? '<span class="badge badge-soft-' + i.badge.tone + ' ms-auto nav-text" style="font-size: 0.75rem;">' + esc(i.badge.text) + '</span>' : '') + '</a>';
   }
@@ -36,7 +36,7 @@
         '<button class="btn btn-link link-body-emphasis ms-auto p-0 sidebar-toggle d-none d-lg-block" id="sidebarCollapse" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><i class="bi bi-chevron-left"></i></button>' +
       '</div>' +
       '<div class="px-3 mb-3 sidebar-search-container">' +
-        '<button class="btn btn-search-trigger d-flex align-items-center justify-content-between w-100 py-2 px-3 border rounded-3 text-secondary bg-body-tertiary shadow-none" id="sidebarSearchTrigger" type="button" data-bs-toggle="modal" data-bs-target="#pageSearchModal" onclick="window.togglePageSearchModal()" title="Find a page... (⌘K)" aria-label="Find a page... (⌘K)">' +
+        '<button class="btn btn-search-trigger d-flex align-items-center justify-content-between w-100 py-2 px-3 border rounded-3 text-secondary bg-body-tertiary shadow-none" id="sidebarSearchTrigger" type="button" data-bs-toggle="modal" data-bs-target="#pageSearchModal" onclick="window.togglePageSearchModal()" title="Find a page (⌘K)" aria-keyshortcuts="Control+K Meta+K">' +
           '<div class="d-flex align-items-center gap-2 overflow-hidden"><i class="bi bi-search flex-shrink-0 fs-6" aria-hidden="true"></i><span class="nav-text small text-truncate">Find a page</span></div>' +
           '<kbd class="nav-text badge bg-body border text-secondary fw-normal px-1.5 py-1 flex-shrink-0 command-kbd" style="font-size: 0.75rem; font-family: inherit;">⌘ K</kbd>' +
         '</button></div>' +
@@ -56,7 +56,7 @@
 
   /* ---------- ⌘K page finder ---------- */
   var finder =
-    '<div class="modal fade" id="pageSearchModal" tabindex="-1" aria-labelledby="pageSearchModalLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-top modal-md mt-5"><div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">' +
+    '<div class="modal fade" id="pageSearchModal" tabindex="-1" role="dialog" aria-label="Find a page" aria-hidden="true"><div class="modal-dialog modal-dialog-top modal-md mt-5"><div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">' +
       '<div class="modal-header border-bottom px-3 py-2 bg-body-tertiary"><div class="input-group input-group-lg border-0 shadow-none"><span class="input-group-text bg-transparent border-0 pe-2 text-secondary"><i class="bi bi-search fs-5"></i></span>' +
       '<input type="text" id="pageSearchInput" class="form-control bg-transparent border-0 shadow-none ps-1 fs-6" placeholder="Find a page..." autocomplete="off" aria-label="Search pages"></div>' +
       '<button type="button" class="btn-close me-1" data-bs-dismiss="modal" aria-label="Close"></button></div>' +
@@ -68,21 +68,21 @@
             '<div><div class="fw-semibold text-body">' + esc(i.label) + '</div><small class="text-muted" style="font-size: 0.75rem;">' + esc(i.desc || '') + '</small></div>' +
             '<i class="bi bi-arrow-return-left ms-auto text-muted small opacity-50"></i></a>';
         }).join('') +
-        '</div><div id="noPageSearchMatches" class="text-center text-muted py-4 d-none">No pages match</div></div></div></div></div>';
+        '</div><div id="noPageSearchMatches" class="text-center text-muted py-4 d-none" role="status">No pages match</div></div></div></div></div>';
 
   /* ---------- Desktop top bar ---------- */
   var addDropdown = A.addActions.map(function (a) {
     return '<li><a class="dropdown-item py-2 d-flex align-items-center gap-2" href="' + a.href + '"><span class="add-menu-ico text-' + a.tone + '"><i class="bi bi-' + a.icon + '"></i></span> ' + esc(a.label) + '</a></li>';
   }).join('');
   var topbar =
-    '<nav class="navbar navbar-expand-lg sticky-top d-none d-lg-flex bg-body-tertiary"><div class="d-flex w-100 px-3">' +
+    '<nav class="navbar navbar-expand-lg sticky-top d-none d-lg-flex bg-body-tertiary" aria-label="Top bar"><div class="d-flex w-100 px-3">' +
       '<div class="collapse navbar-collapse" id="navbarContent">' +
         (A.greeting ? '<div class="d-none d-lg-flex align-items-center gap-2 py-2 px-3 rounded-pill me-auto"><span class="text-body-secondary small">' + esc(A.greeting) + ',</span><span class="fw-bold text-body" style="font-size: 0.95rem;">' + esc(A.user.name.split(' ')[0]) + '</span></div>' : '<div class="me-auto"></div>') +
         '<ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">' +
           '<li class="nav-item dropdown d-none d-lg-block ms-2"><a id="tour-add-menu" class="nav-link dropdown-toggle tmr-topbar-action d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-circle me-2 text-primary" aria-hidden="true"></i><span class="fw-bold">Add</span></a>' +
             '<ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">' + addDropdown + '</ul></li>' +
           '<li class="nav-item d-none d-lg-block ms-2"><a href="#" class="nav-link tmr-topbar-action d-flex align-items-center" title="Help"><i class="bi bi-question-circle me-2 text-primary" aria-hidden="true"></i><span class="fw-bold">Help</span></a></li>' +
-          '<li class="nav-item dropdown d-none d-lg-block ms-2"><a class="nav-link dropdown-toggle no-arrow p-0 d-flex align-items-center justify-content-center position-relative" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="width: 38px; height: 38px;"><i class="bi bi-bell fs-6"></i>' +
+          '<li class="nav-item dropdown d-none d-lg-block ms-2"><a class="nav-link dropdown-toggle no-arrow p-0 d-flex align-items-center justify-content-center position-relative" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications" style="width: 38px; height: 38px;"><i class="bi bi-bell fs-6"></i>' +
             '<span class="position-absolute translate-middle badge rounded-pill bg-danger border border-light visually-hidden" id="notification-badge" style="top: 5px; right: -5px; font-size: 0.75rem; padding: 0.25em 0.4em;">0<span class="visually-hidden">New alerts</span></span></a>' +
             '<ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 p-0" style="width: 320px; max-height: 480px; overflow-y: auto;">' +
               '<li><div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center"><h6 class="mb-0 fw-bold">Notifications</h6></div></li>' +
@@ -95,11 +95,11 @@
     '<nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile Navigation"><div class="mobile-nav-capsule">' +
       A.bottomNav.map(function (i) {
         var on = i.id === page;
-        return '<a href="' + i.href + '" class="mobile-nav-item' + (on ? ' active' : '') + '" title="' + esc(i.label) + '" aria-label="' + esc(i.label) + '"><i class="bi bi-' + (on ? i.iconActive : i.icon) + '"></i><span class="mobile-nav-label">' + esc(i.label) + '</span></a>';
+        return '<a href="' + i.href + '" class="mobile-nav-item' + (on ? ' active' : '') + '" title="' + esc(i.label) + '" aria-label="' + esc(i.label) + '"' + (on ? ' aria-current="page"' : '') + '><i class="bi bi-' + (on ? i.iconActive : i.icon) + '"></i><span class="mobile-nav-label">' + esc(i.label) + '</span></a>';
       }).join('') +
       '<button class="mobile-nav-item mobile-nav-item-more position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#moreMenuSheet" aria-controls="moreMenuSheet" title="More" aria-label="More"><i class="bi bi-grid"></i><span class="mobile-nav-label">More</span></button>' +
     '</div>' +
-    '<a id="global-fab" href="#" class="mobile-fab-btn" data-bs-toggle="offcanvas" data-bs-target="#addActionsSheet" aria-controls="addActionsSheet" title="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></a></nav>';
+    '<a id="global-fab" href="#" role="button" class="mobile-fab-btn" data-bs-toggle="offcanvas" data-bs-target="#addActionsSheet" aria-controls="addActionsSheet" title="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></a></nav>';
 
   var closeBtn = '<button type="button" class="btn-close-drawer ms-auto" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>';
   var addSheet =
@@ -118,7 +118,7 @@
     var cls = 'mmt' + (small ? ' mmt--small' : '') + ' mobile-grid-item' + (t.id && t.id === page ? ' active' : '');
     return '<div class="col">' + (t.theme
       ? '<button class="' + cls + ' btn btn-link border-0 theme-toggle-btn" type="button">' + inner + '</button>'
-      : '<a href="' + t.href + '" class="' + cls + (t.dot ? ' position-relative' : '') + '">' + inner + '</a>') + '</div>';
+      : '<a href="' + t.href + '" class="' + cls + (t.dot ? ' position-relative' : '') + '"' + (t.id && t.id === page ? ' aria-current="page"' : '') + '>' + inner + '</a>') + '</div>';
   };
   var moreSheet =
     '<div class="offcanvas offcanvas-bottom mobile-bottom-sheet d-lg-none" tabindex="-1" id="moreMenuSheet" aria-labelledby="moreMenuSheetLabel" style="height: 75vh !important;"><div class="drawer-handle-pill"></div>' +
@@ -140,5 +140,8 @@
 
   var spacing = '<style>@media (max-width: 991.98px){body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}}.offcanvas-backdrop{--bs-backdrop-opacity:.22}.offcanvas-backdrop.show{opacity:.22}</style>';
 
-  document.body.insertAdjacentHTML('afterbegin', '<div id="global-progress-bar" class="htmx-indicator"></div>' + sidebar + finder + topbar + bottom + addSheet + moreSheet + spacing);
+  document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main">Skip to main content</a><div id="global-progress-bar" class="htmx-indicator"></div>' + sidebar + finder + topbar + bottom + addSheet + moreSheet + spacing);
+  // Icons are decoration (every control has a text label): hide them from screen readers
+  document.querySelectorAll('i.bi:not([aria-hidden])').forEach(function (i) { i.setAttribute('aria-hidden', 'true'); });
+  var mainEl = document.querySelector('main'); if (mainEl && !mainEl.id) { mainEl.id = 'main'; mainEl.setAttribute('tabindex', '-1'); }
 })();
