@@ -38,6 +38,7 @@ Then, in this order:
 |---|---|
 | `login.html`, `signup.html`, `forgot-password.html` | Split layout: dark marketing panel (desktop only) + form card, with show/hide password. Light and dark. Forms are static: wire `action`/`method` to your backend. |
 | `landing.html` | Public page: top bar, hero, feature cards, pricing, closing CTA, footer. |
+| `filters.html` | Demo of the unified filter toolbar, sorting, badges, pills and tags. |
 | `404.html` | Not-found page (point your host's 404 at it). |
 
 Edit the content in **`js/config.js`**:
@@ -45,6 +46,31 @@ Edit the content in **`js/config.js`**:
 - `auth`: headline, sub-headline, bullet points and proof line for the marketing panel (rendered by `js/auth-layout.js`).
 
 To make another public page (pricing, about, ...), copy `landing.html`, keep `<div id="public-nav">` / `<div id="public-footer">` and the `config.js` + `public-layout.js` scripts, and replace the `<main>` sections. Section styles (`.pub-hero`, `.pub-card`, ...) are in `css/public.css`. Auth styles are in `css/auth.css`.
+
+## Filtering, sorting, badges and pills
+
+Open `filters.html` for the live demo. One toolbar for every list page: search, period, **+ Filter**, sort, and removable filter chips. Every dropdown has its own search box. On phones the menus become bottom sheets.
+
+```html
+<link rel="stylesheet" href="css/filters.css"> <link rel="stylesheet" href="css/badges.css">   <!-- badges.css is already in every app page -->
+<div id="toolbar"></div>
+<div id="list"> <div class="list-row" data-category="food" data-amount="450" data-date="2026-12-01" data-search="Swiggy dinner">…</div> </div>
+<script src="js/filters.js"></script>
+<script>
+  TMRFilters.init({
+    root: '#toolbar', list: '#list', row: '.list-row', count: '#count', empty: '#empty', url: true,
+    search: { placeholder: 'Search expenses' },
+    period: { options: TMRFilters.periods, value: 'all' },              // rows need data-date="YYYY-MM-DD"
+    filters: [{ key: 'category', label: 'Category', icon: 'tag', multi: true, options: [{ value: 'food', label: 'Food' }] }],
+    sort: [{ key: 'date-desc', label: 'Date, newest first', attr: 'date', type: 'date', dir: 'desc' }]   // first = default
+  });
+</script>
+```
+
+Rows are plain DOM (tables, lists or grids); a filter reads the row's `data-<key>`. `url: true` keeps the state in `?query` so views are shareable. The `filters:change` event and `onChange` hook fire on every change. Keyboard: arrows move, Enter/Space select, Escape closes. Fully themed for dark mode.
+
+**Badges** (read-only): `badge badge-soft-*` (default), `badge-solid-*`, `badge-outline-*`; tones primary, success, danger, warning, info, secondary; `badge-dot`, `badge-sm`, `badge-lg`, `badge-count`. From JS: `UI.badge('Paid', {tone:'success'})` and `UI.status('overdue')` (edit `UI.STATUS` in `js/ui.js`).
+**Pills** (clickable quick filters or tabs): `<button class="tmr-pill active" aria-pressed="true">All <span class="pill-count">12</span></button>`, selected state is solid primary green. **Tags** (removable): `tmr-tag`.
 
 ## Accessibility, UX and dark theme
 
@@ -183,6 +209,7 @@ js/app.js               Light/dark theme toggle
 js/ui.js                Toasts, confirm dialog, button loading state
 js/public-layout.js     Renders the public top bar, mobile menu and footer
 js/auth-layout.js       Fills the auth pages' marketing panel
+js/filters.js           Unified filter / sort toolbar
 js/auth.js              Accessible inline validation + loading state for auth forms
 js/password-toggle.js   Show/hide password
 css/style.css           TrackMyRupee design system (tokens, components, dark mode)

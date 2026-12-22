@@ -1,0 +1,78 @@
+/* Badges and pills: one family for status, counts, tags and quick filters.
+   Soft badges (.badge-soft-*) already exist in style.css; this adds the other variants so every state has one look.
+
+   Badge  = read-only label.   <span class="badge badge-soft-success">Paid</span>
+   Pill   = something you click (quick filter, tab, option).   <button class="tmr-pill active">All <span class="pill-count">12</span></button>
+   Tag    = removable label.   <span class="tmr-tag">Travel <button aria-label="Remove Travel">...</button></span>
+
+   Tones: primary | success | danger | warning | info | secondary.  Variants: soft (default) | solid | outline.  Modifiers: badge-dot, badge-sm, badge-lg. */
+
+/* ---------- Badge extras (Bootstrap's .badge + style.css soft badges stay as they are) ---------- */
+.badge-dot, .badge:has(> i.bi) { display: inline-flex; align-items: center; gap: .35em; }
+.badge i.bi { font-size: .95em; line-height: 1; }
+.badge-sm { font-size: .68rem; padding: .22em .55em; }
+.badge-lg { font-size: .85rem; padding: .42em .95em; }
+
+/* Status dot: a coloured dot before the text. Meaning never relies on colour alone because the text is always there. */
+.badge-dot::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* ---------- Solid (high emphasis) ---------- */
+.badge-solid-primary   { --b: #0F7657; }
+.badge-solid-success   { --b: #047857; }
+.badge-solid-danger    { --b: #BE123C; }
+.badge-solid-warning   { --b: #B45309; }
+.badge-solid-info      { --b: #0369A1; }
+.badge-solid-secondary { --b: #475569; }
+[class*="badge-solid-"] { font-weight: 600; background: var(--b); color: #fff; border: 1px solid var(--b); }
+[data-bs-theme="dark"] .badge-solid-primary   { --b: #5DCAA5; }
+[data-bs-theme="dark"] .badge-solid-success   { --b: #34d399; }
+[data-bs-theme="dark"] .badge-solid-danger    { --b: #f87171; }
+[data-bs-theme="dark"] .badge-solid-warning   { --b: #fbbf24; }
+[data-bs-theme="dark"] .badge-solid-info      { --b: #38bdf8; }
+[data-bs-theme="dark"] .badge-solid-secondary { --b: #94a3b8; }
+[data-bs-theme="dark"] [class*="badge-solid-"] { color: #0b1510; }
+
+/* ---------- Outline (low emphasis, on any background) ---------- */
+.badge-outline-primary   { --o: #0F7657; }
+.badge-outline-success   { --o: #065f46; }
+.badge-outline-danger    { --o: #BE123C; }
+.badge-outline-warning   { --o: #92400E; }
+.badge-outline-info      { --o: #0369A1; }
+.badge-outline-secondary { --o: #475569; }
+[class*="badge-outline-"] { font-weight: 600; background: transparent; color: var(--o); border: 1px solid var(--o); }
+[data-bs-theme="dark"] .badge-outline-primary   { --o: #5DCAA5; }
+[data-bs-theme="dark"] .badge-outline-success   { --o: #34d399; }
+[data-bs-theme="dark"] .badge-outline-danger    { --o: #f87171; }
+[data-bs-theme="dark"] .badge-outline-warning   { --o: #fbbf24; }
+[data-bs-theme="dark"] .badge-outline-info      { --o: #38bdf8; }
+[data-bs-theme="dark"] .badge-outline-secondary { --o: #cbd5e1; }
+
+/* ---------- Count badge (notification number) ---------- */
+.badge-count { min-width: 1.25rem; height: 1.25rem; padding: 0 .4rem; justify-content: center; font-size: .7rem; background: #BE123C; color: #fff; border: 0; }
+[data-bs-theme="dark"] .badge-count { background: #f87171; color: #1a0a0a; }
+
+/* ---------- Pills: clickable quick filters / tabs ---------- */
+.tmr-pill-row { display: flex; gap: .4rem; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding: .15rem; margin: -.15rem; }
+.tmr-pill-row::-webkit-scrollbar { display: none; }
+.tmr-pill-row.wrap { flex-wrap: wrap; overflow: visible; }
+.tmr-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem 1rem; border-radius: 50rem; border: 1px solid rgba(0, 0, 0, .06); background: var(--bs-tertiary-bg); color: var(--bs-secondary-color); font: inherit; font-size: .85rem; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all .2s ease; }
+.tmr-pill:hover { background: var(--bs-secondary-bg); color: var(--bs-body-color); }
+.tmr-pill:focus-visible { outline: 2px solid var(--color-secondary, #0F7657); outline-offset: 2px; }
+/* Selected = solid primary green, same as the chips in TrackMyRupee's forms */
+.tmr-pill.active, .tmr-pill[aria-pressed="true"], .tmr-pill[aria-selected="true"] { background: var(--color-secondary, #0F7657); border-color: var(--color-secondary, #0F7657) !important; color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 87, .25); }
+.tmr-pill .pill-count { min-width: 1.25rem; padding: 0 .35rem; border-radius: 50rem; background: rgba(0, 0, 0, .07); color: inherit; font-size: .7rem; font-weight: 700; text-align: center; line-height: 1.35; }
+.tmr-pill.active .pill-count, .tmr-pill[aria-pressed="true"] .pill-count, .tmr-pill[aria-selected="true"] .pill-count { background: rgba(0, 0, 0, .25); color: #fff; }
+.tmr-pill.sm { padding: .2rem .7rem; font-size: .75rem; }
+.tmr-pill:disabled, .tmr-pill.disabled { opacity: .5; pointer-events: none; }
+[data-bs-theme="dark"] .tmr-pill { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .08); }
+[data-bs-theme="dark"] .tmr-pill:hover { background: rgba(255, 255, 255, .08); }
+[data-bs-theme="dark"] .tmr-pill .pill-count { background: rgba(255, 255, 255, .1); }
+[data-bs-theme="dark"] .tmr-pill.active, [data-bs-theme="dark"] .tmr-pill[aria-pressed="true"], [data-bs-theme="dark"] .tmr-pill[aria-selected="true"] { background: var(--color-secondary, #0F7657); border-color: var(--color-secondary, #0F7657) !important; color: #fff; }
+
+/* ---------- Tag: removable label (e.g. selected categories in a form) ---------- */
+.tmr-tag { display: inline-flex; align-items: center; gap: .15rem; padding: .2rem .25rem .2rem .7rem; border-radius: 50rem; background: var(--bs-tertiary-bg); border: 1px solid var(--bs-border-color); font-size: .8rem; font-weight: 600; color: var(--bs-body-color); }
+.tmr-tag button { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border: 0; border-radius: 50%; background: transparent; color: var(--bs-secondary-color); font-size: .7rem; padding: 0; }
+.tmr-tag button:hover { background: var(--bs-secondary-bg); color: var(--bs-danger-text-emphasis, #BE123C); }
+.tmr-tag button:focus-visible { outline: 2px solid var(--color-success, #0F7657); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) { .tmr-pill { transition: none; } }

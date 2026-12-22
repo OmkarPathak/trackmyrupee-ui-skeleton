@@ -1,0 +1,711 @@
+/* Unified filter toolbar: search, period, "+ Filter", sort, and active-filter chips.
+   Ported from TrackMyRupee's tmr_filter.css (generic parts only). Chips are scoped to .tmr-toolbar-container so they
+   never collide with the selectable pills (.tmr-pill) used elsewhere. Driven by js/filters.js. */
+/* TrackMyRupee - Unified Filter Toolbar System CSS */
+
+:root {
+  /* Themed via the app's shared Bootstrap color-mode variables so light/dark match every
+     other input, button and dropdown in the app instead of using one-off hardcoded colors. */
+  --tmr-filter-primary: var(--color-success, #0F7657);
+  --tmr-filter-primary-hover: var(--tmr-filter-primary);
+  --tmr-filter-bg-active: rgba(var(--bs-primary-rgb), 0.1);
+  --tmr-filter-border-active: var(--tmr-filter-primary);
+  --tmr-filter-border-unset: var(--bs-border-color);
+  --tmr-filter-text-muted: var(--bs-secondary-color);
+  --tmr-filter-bg-muted: var(--bs-tertiary-bg);
+  --tmr-filter-popover-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme="dark"] {
+  --tmr-filter-bg-active: rgba(var(--bs-primary-rgb), 0.16);
+  --tmr-filter-popover-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+}
+
+.tmr-toolbar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent;
+  margin-bottom: 8px;
+}
+
+/* Zone Layout */
+.tmr-toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tmr-toolbar-zones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  gap: 16px;
+}
+
+.tmr-toolbar-zone {
+  display: flex;
+  align-items: center;
+}
+
+/* Universal vertical centering for all icons in the filter toolbar and popovers */
+.tmr-toolbar-container i.bi,
+.tmr-popover-menu i.bi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.tmr-toolbar-container i.bi::before,
+.tmr-popover-menu i.bi::before {
+  vertical-align: 0;
+  line-height: 1;
+}
+
+.tmr-btn-icon {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tmr-chevron-icon {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  opacity: 0.8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.tmr-add-filter-btn .tmr-btn-icon {
+  color: inherit;
+  font-size: 0.8rem;
+}
+
+/* Base Toolbar Control Buttons */
+.tmr-toolbar-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bs-border-color);
+  background-color: var(--bs-body-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--bs-body-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.tmr-time-label,
+.tmr-sort-label,
+.tmr-toolbar-btn > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.tmr-toolbar-btn:hover {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--bs-secondary-color);
+}
+
+.tmr-add-filter-btn {
+  border: 1.5px dashed var(--bs-border-color);
+  border-radius: var(--r-sm);
+  background-color: transparent;
+  color: var(--bs-body-color);
+  font-weight: 600;
+}
+
+.tmr-add-filter-btn:hover {
+  border-color: var(--tmr-filter-primary);
+  color: var(--tmr-filter-primary);
+  background-color: var(--tmr-filter-bg-active);
+}
+
+/* Persistent Search Input */
+.tmr-search-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 240px;
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.tmr-search-box .tmr-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.tmr-search-box input {
+  width: 100%;
+  height: 38px;
+  padding-left: 36px;
+  padding-right: 34px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+  outline: none;
+  transition: all 0.15s ease-in-out;
+}
+
+.tmr-search-box input:focus {
+  border-color: var(--tmr-focus-border, rgba(15, 118, 87, .45));
+  box-shadow: 0 0 0 .2rem var(--tmr-focus-glow, rgba(15, 118, 87, .10));
+}
+
+.tmr-search-box .tmr-search-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--bs-secondary-color);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.75rem;
+  opacity: 0.65;
+  transition: all 0.15s ease-in-out;
+  z-index: 2;
+}
+
+.tmr-search-box .tmr-search-clear-btn:hover {
+  opacity: 1;
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+
+.tmr-search-box .tmr-search-clear-btn:focus-visible {
+  outline: 2px solid var(--tmr-filter-primary);
+  outline-offset: 1px;
+}
+
+/* Active Filter Chip Row */
+.tmr-toolbar-container .tmr-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tmr-toolbar-container .tmr-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.15s ease-in-out;
+  background-color: var(--tmr-filter-bg-active);
+  border: 1px solid var(--tmr-filter-border-active);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  margin: 0;
+}
+
+/* Compact chips at every width. style.css has a generic .tmr-chip (a roomy pill used by other widgets)
+   whose padding, 1.5px border and 50rem radius leaked into these and made them big on desktop. */
+.tmr-toolbar-container .tmr-chip-row .tmr-chip {
+  height: 28px;
+  padding: 0;
+  gap: 0;
+  border-width: 1px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+.tmr-toolbar-container .tmr-chip-row .tmr-chip.tmr-chip-unset { border-width: 1px; }
+.tmr-toolbar-container .tmr-chip-row .tmr-chip .tmr-chip-label { padding: 0 6px 0 8px; font-size: 0.75rem; }
+.tmr-toolbar-container .tmr-chip-row .tmr-chip .tmr-chip-value-btn { padding: 0 6px; font-size: 0.78rem; }
+.tmr-toolbar-container .tmr-chip-row .tmr-chip .tmr-chip-remove-btn { padding: 0 6px; font-size: 0.75rem; }
+
+.tmr-toolbar-container .tmr-chip.tmr-chip-unset {
+  background-color: var(--bs-tertiary-bg);
+  border: 1.5px dashed var(--tmr-filter-border-unset);
+}
+
+.tmr-toolbar-container .tmr-chip-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 0 8px 0 12px;
+  line-height: 1;
+  color: var(--bs-body-color);
+  border-right: 1px solid var(--bs-border-color-translucent);
+  user-select: none;
+}
+
+.tmr-toolbar-container .tmr-chip-value-btn {
+  padding: 6px 8px;
+  color: var(--tmr-filter-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  line-height: 1;
+  outline: none;
+}
+
+.tmr-toolbar-container .tmr-chip-value-btn > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.tmr-toolbar-container .tmr-chip-value-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.tmr-toolbar-container .tmr-chip.tmr-chip-unset .tmr-chip-value-btn {
+  color: var(--bs-secondary-color);
+  font-weight: 500;
+}
+
+.tmr-toolbar-container .tmr-chip-value-btn:hover {
+  text-decoration: underline;
+}
+
+.tmr-toolbar-container .tmr-chip-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.tmr-toolbar-container .tmr-chip-remove-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.tmr-toolbar-container .tmr-chip-remove-btn:hover {
+  color: var(--bs-danger);
+}
+
+/* Clear All Button */
+.tmr-clear-all-btn {
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  margin: 0;
+  transition: all 0.15s ease;
+}
+
+.tmr-clear-all-btn:hover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Floating Popover Menus (No Layout Shift) */
+.tmr-popover-menu {
+  position: absolute;
+  z-index: 1050;
+  background: var(--bs-body-bg);
+  border-radius: 14px;
+  border: 1px solid var(--bs-border-color);
+  box-shadow: var(--tmr-filter-popover-shadow);
+  min-width: 240px;
+  max-width: 320px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: tmrFadeIn 0.12s ease-out;
+}
+
+@keyframes tmrFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tmr-popover-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+.tmr-popover-search {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--bs-border-color);
+  background-color: var(--bs-tertiary-bg);
+  font-size: 0.85rem;
+  color: var(--bs-body-color);
+  outline: none;
+}
+
+.tmr-popover-search:focus {
+  border-color: var(--tmr-filter-primary);
+  background-color: var(--bs-body-bg);
+  box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.tmr-popover-list {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tmr-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.tmr-popover-item > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+
+.tmr-popover-item:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.tmr-popover-item.selected {
+  font-weight: 700;
+  color: var(--tmr-filter-primary);
+  background-color: var(--tmr-filter-bg-active);
+}
+
+.tmr-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--bs-border-color-translucent);
+  background-color: var(--bs-tertiary-bg);
+  min-height: 42px;
+}
+
+.tmr-popover-footer .tmr-footer-item,
+.tmr-popover-footer .tmr-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.tmr-popover-footer .tmr-footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.tmr-popover-footer-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tmr-popover-footer-btn.clear {
+  color: var(--bs-secondary-color);
+}
+
+.tmr-popover-footer-btn.clear:hover {
+  color: var(--bs-body-color);
+}
+
+.tmr-popover-footer-btn.done {
+  color: var(--tmr-filter-primary);
+}
+
+.tmr-popover-footer-btn.done:hover {
+  color: var(--tmr-filter-primary-hover);
+}
+
+.tmr-popover-divider {
+  height: 1px;
+  background-color: var(--bs-border-color-translucent);
+  margin: 4px 0;
+  list-style: none;
+}
+
+.tmr-popover-section-header {
+  padding: 6px 14px 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  list-style: none;
+  user-select: none;
+}
+
+.tmr-popover-item.tmr-popover-item-inactive {
+  color: var(--bs-secondary-color);
+  opacity: 0.85;
+}
+
+
+/* --- Mobile Layout (< 768px): toolbar --- */
+@media (max-width: 767.98px) {
+  .tmr-toolbar-container {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .tmr-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .tmr-search-box {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  /* TIME / FILTERS / DISPLAY as a horizontally scrollable pill strip so nothing wraps
+     awkwardly on narrow screens. min-width: 0 is required so the flex item can shrink
+     below its content's intrinsic width instead of overflowing the whole page. */
+  .tmr-toolbar-zones {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -2px;
+    padding: 0 16px 2px 2px;
+  }
+
+  .tmr-toolbar-zones::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tmr-toolbar-zone {
+    flex: 0 0 auto;
+  }
+
+  .tmr-btn-icon {
+    font-size: 0.75rem;
+  }
+
+  /* Compact sm-sized control buttons */
+  .tmr-toolbar-btn {
+    height: 31px;
+    min-height: 31px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tmr-toolbar-btn i {
+    font-size: 0.75rem !important;
+  }
+
+  .tmr-add-filter-btn {
+    border-radius: 8px;
+  }
+
+  /* Compact sm-sized active filter chips */
+  .tmr-chip-row {
+    gap: 6px;
+  }
+
+  .tmr-chip {
+    height: 28px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+    margin-bottom: 2px;
+  }
+
+  .tmr-chip-label {
+    padding: 2px 6px 2px 8px;
+    font-size: 0.75rem;
+  }
+
+  .tmr-chip-value-btn {
+    padding: 2px 6px;
+    font-size: 0.78rem;
+  }
+
+  .tmr-chip-remove-btn {
+    padding: 2px 6px;
+    font-size: 0.75rem;
+  }
+
+  .tmr-clear-all-btn {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+  }
+}
+
+/* --- Mobile Layout (< 768px): popovers become bottom sheets with bottom margin/clearance --- */
+@media (max-width: 767.98px) {
+  .tmr-popover-menu {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: auto !important;
+    max-width: 440px !important;
+    min-width: 0 !important;
+    bottom: calc(82px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
+    top: auto !important;
+    max-height: calc(85vh - (82px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22), 0 4px 15px rgba(0, 0, 0, 0.12) !important;
+    animation: tmrSlideUp 0.18s ease-out;
+    /* Must sit cleanly above bottom navigation and back/forward browser controls */
+    z-index: 1200 !important;
+  }
+
+  .tmr-popover-menu.tmr-time-popover {
+    padding-bottom: 16px !important;
+  }
+
+  /* Extra bottom clearance in mobile app / PWA standalone mode */
+  .is-mobile-app .tmr-popover-menu {
+    bottom: calc(90px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
+    max-height: calc(85vh - (90px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))) !important;
+  }
+
+  .tmr-popover-list {
+    max-height: calc(50vh - 40px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0 8px;
+  }
+
+  .tmr-popover-header {
+    padding: 10px 12px;
+  }
+
+  .tmr-popover-item {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+  }
+
+  .tmr-popover-footer {
+    padding: 10px 14px;
+  }
+
+  .tmr-popover-footer-btn {
+    font-size: 0.8125rem;
+  }
+}
+
+@keyframes tmrSlideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tmr-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  /* .mobile-bottom-nav uses z-index: 1090 !important - must sit above it too */
+  z-index: 1190;
+  animation: tmrFadeIn 0.15s ease-out;
+}
+
+
+/* ---- Skeleton additions ---- */
+button.tmr-popover-item { width: 100%; border: 0; background: transparent; text-align: left; font-family: inherit; }
+.tmr-popover-item:focus-visible, .tmr-toolbar-btn:focus-visible, .tmr-chip-value-btn:focus-visible, .tmr-chip-remove-btn:focus-visible,
+.tmr-clear-all-btn:focus-visible, .tmr-popover-footer-btn:focus-visible { outline: 2px solid var(--tmr-focus-border, #0F7657); outline-offset: -2px; }
+.tmr-toolbar-btn:focus-visible { outline-offset: 2px; }
+.tmr-popover-item .tmr-check { width: 1rem; font-size: .95rem; color: var(--tmr-filter-primary); visibility: hidden; }
+.tmr-popover-item.selected .tmr-check { visibility: visible; }
+.tmr-popover-item .tmr-item-count { font-size: .75rem; color: var(--bs-secondary-color); font-weight: 500; }
+.tmr-popover-empty { padding: 14px; font-size: .85rem; color: var(--bs-secondary-color); text-align: center; }
+.tmr-toolbar-btn.has-value { border-color: var(--tmr-filter-border-active); background: var(--tmr-filter-bg-active); color: var(--tmr-filter-primary); }
+.tmr-toolbar-btn .tmr-btn-count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; font-size: .7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; background: var(--tmr-filter-primary); color: #fff; }
+.tmr-results-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .25rem 0 .75rem; font-size: .85rem; color: var(--bs-secondary-color); }
+[data-bs-theme="dark"] { --tmr-filter-primary: #5DCAA5; }
+[data-bs-theme="dark"] .tmr-toolbar-btn .tmr-btn-count { color: #0b1510; }
+@media (prefers-reduced-motion: reduce) { .tmr-popover-menu, .tmr-popover-backdrop { animation: none; } }
+.tmr-popover-header-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 4px; }
+.tmr-section-label { display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; color: var(--bs-secondary-color); user-select: none; }
+.tmr-popover-menu { text-align: left; }
+.tmr-toolbar-container { position: static; }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Filters and badges | MyApp</title>
+    <meta name="description" content="Unified filter toolbar, sorting, badges and pills.">
+    <meta name="theme-color" content="#0F7657">
+    <link rel="icon" href="img/favicon.ico">
+    <script>
+        /* Apply the saved theme before first paint (light unless the person chose otherwise) */
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');
+    </script>
+    <link rel="preload" href="vendor/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="vendor/bootstrap-icons/fonts/bootstrap-icons.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fonts.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/metric_card.css">
+    <link rel="stylesheet" href="css/toasts.css">
+    <link rel="stylesheet" href="css/badges.css">
+    <link rel="stylesheet" href="css/patterns.css">
+    <link rel="stylesheet" href="css/filters.css">
+</head>
+<body class="d-flex flex-column min-vh-100 is-authenticated has-sidebar" data-page="filters">
+    <!-- The shell (sidebar, top bar, mobile bottom bar, sheets) is rendered from js/config.js -->
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main" tabindex="-1" class="container pt-2 pt-lg-4 pb-4 flex-grow-1">
+        <div class="main-content-container">
+            <div class="page-header">
+                <div><h1>Filters and badges</h1><p>One filter toolbar, one sort menu, and one family of badges and pills for every list page.</p></div>
+                <div class="page-actions"><button class="btn btn-action-outline" id="reset"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset demo</button></div>
+            </div>
+
+            <h2 class="h5 fw-bold mb-3">Unified filter toolbar</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-3 p-md-4">
+                <div id="toolbar"></div>
+
+                <!-- Quick filters: pills that sit next to the toolbar and share its state -->
+                <div class="tmr-pill-row my-3" role="group" aria-label="Quick filter by status" id="quick"></div>
+
+                <div class="tmr-results-bar"><span id="count" role="status" aria-live="polite"></span></div>
+
+                <div id="list"></div>
+                <div id="empty" class="empty-state text-center py-5" hidden>
+                    <div class="empty-icon mb-2"><i class="bi bi-funnel fs-1 text-secondary" aria-hidden="true"></i></div>
+                    <h3 class="h5 fw-bold">No matches</h3>
+                    <p class="text-secondary mb-3">Nothing fits these filters. Try removing one.</p>
+                    <button class="btn btn-action-outline" id="empty-reset">Clear all filters</button>
+                </div>
+            </div></div>
+
+            <h2 class="h5 fw-bold mb-3">Badges</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4" id="badges"></div></div>
+
+            <h2 class="h5 fw-bold mb-3">Pills and tags</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
+                <p class="small text-secondary mb-2">Pills are buttons: use <code>aria-pressed</code> for toggles, <code>aria-selected</code> inside a tablist.</p>
+                <div class="tmr-pill-row wrap mb-3" role="group" aria-label="Pill examples">
+                    <button class="tmr-pill active" aria-pressed="true">All <span class="pill-count">12</span></button>
+                    <button class="tmr-pill" aria-pressed="false">Paid <span class="pill-count">7</span></button>
+                    <button class="tmr-pill" aria-pressed="false">Pending <span class="pill-count">3</span></button>
+                    <button class="tmr-pill" aria-pressed="false"><i class="bi bi-flag" aria-hidden="true"></i>Flagged</button>
+                    <button class="tmr-pill" disabled>Disabled</button>
+                    <button class="tmr-pill sm" aria-pressed="false">Small</button>
+                </div>
+                <p class="small text-secondary mb-2">Tags are removable labels:</p>
+                <div class="d-flex flex-wrap gap-2" id="tags">
+                    <span class="tmr-tag">Travel <button type="button" aria-label="Remove Travel"><i class="bi bi-x-lg" aria-hidden="true"></i></button></span>
+                    <span class="tmr-tag">Family <button type="button" aria-label="Remove Family"><i class="bi bi-x-lg" aria-hidden="true"></i></button></span>
+                </div>
+            </div></div>
+
+        </div>
+    </main>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+
+    <script src="js/filters.js"></script>
+    <script>
+        (function () {
+            /* Demo data. In a real app your server (or API) renders the rows; only the data-* attributes matter. */
+            function d(n) { var x = new Date(); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+            var cats = { food: ['Food', 'egg-fried', 'success'], rent: ['Housing', 'house', 'info'], travel: ['Travel', 'airplane', 'primary'], bills: ['Bills', 'lightning-charge', 'warning'], fun: ['Fun', 'controller', 'secondary'] };
+            var data = [
+                ['Swiggy dinner', 'food', 'paid', 450, 1], ['Monthly rent', 'rent', 'paid', 25000, 3], ['Flight to Goa', 'travel', 'pending', 8200, 5], ['Electricity bill', 'bills', 'overdue', 1820, 8],
+                ['Movie night', 'fun', 'paid', 700, 9], ['Zomato lunch', 'food', 'paid', 380, 12], ['Hotel booking', 'travel', 'pending', 12500, 20], ['Broadband', 'bills', 'paid', 999, 24],
+                ['Groceries', 'food', 'paid', 2350, 33], ['Gaming sub', 'fun', 'overdue', 499, 41], ['Cab to airport', 'travel', 'paid', 640, 57], ['Water bill', 'bills', 'pending', 310, 75]
+            ];
+            var list = document.getElementById('list');
+            list.innerHTML = data.map(function (r) {
+                var c = cats[r[1]];
+                return '<div class="list-row" data-category="' + r[1] + '" data-status="' + r[2] + '" data-amount="' + r[3] + '" data-date="' + d(r[4]) + '" data-search="' + r[0] + ' ' + c[0] + '">' +
+                    '<div class="list-icon bg-' + c[2] + '-subtle text-' + c[2] + '-emphasis"><i class="bi bi-' + c[1] + '" aria-hidden="true"></i></div>' +
+                    '<div class="list-main"><div class="list-title">' + r[0] + '</div><div class="list-meta">' + d(r[4]) + ' &middot; ' + c[0] + '</div></div>' +
+                    UI.status(r[2], { size: 'sm' }) + '<div class="fw-bold text-end" style="min-width:5.5rem">&#8377;' + r[3].toLocaleString('en-IN') + '</div></div>';
+            }).join('');
+
+            var statusOpts = [{ value: 'paid', label: 'Paid' }, { value: 'pending', label: 'Pending' }, { value: 'overdue', label: 'Overdue' }];
+            var F = TMRFilters.init({
+                root: '#toolbar', list: '#list', row: '.list-row', count: '#count', empty: '#empty', url: true,
+                search: { placeholder: 'Search expenses', label: 'Search expenses' },
+                period: { options: TMRFilters.periods, value: 'all' },
+                filters: [
+                    { key: 'category', label: 'Category', icon: 'tag', multi: true, options: Object.keys(cats).map(function (k) { return { value: k, label: cats[k][0] }; }) },
+                    { key: 'status', label: 'Status', icon: 'check2-circle', multi: true, options: statusOpts }
+                ],
+                sort: [
+                    { key: 'date-desc', label: 'Date, newest first', attr: 'date', type: 'date', dir: 'desc' },
+                    { key: 'date-asc', label: 'Date, oldest first', attr: 'date', type: 'date', dir: 'asc' },
+                    { key: 'amt-desc', label: 'Amount, high to low', attr: 'amount', type: 'num', dir: 'desc' },
+                    { key: 'amt-asc', label: 'Amount, low to high', attr: 'amount', type: 'num', dir: 'asc' },
+                    { key: 'name', label: 'Name, A to Z', attr: 'search', type: 'text', dir: 'asc' }
+                ],
+                onChange: syncQuick
+            });
+
+            /* Quick pills drive the same "status" filter, so the chip row and pills never disagree */
+            var quick = document.getElementById('quick');
+            function syncQuick() {
+                var sel = F.state.f.status || [], total = document.querySelectorAll('#list .list-row').length;
+                var items = [{ v: '', l: 'All', n: total }].concat(statusOpts.map(function (o) { return { v: o.value, l: o.label, n: document.querySelectorAll('#list [data-status="' + o.value + '"]').length }; }));
+                quick.innerHTML = items.map(function (i) {
+                    var on = i.v === '' ? sel.length === 0 : (sel.length === 1 && sel[0] === i.v);
+                    return '<button type="button" class="tmr-pill' + (on ? ' active' : '') + '" aria-pressed="' + on + '" data-v="' + i.v + '">' + i.l + ' <span class="pill-count">' + i.n + '</span></button>';
+                }).join('');
+            }
+            quick.addEventListener('click', function (e) {
+                var b = e.target.closest('.tmr-pill'); if (!b) return;
+                F.state.f.status = b.dataset.v ? [b.dataset.v] : []; F.apply();
+                quick.querySelector('[data-v="' + b.dataset.v + '"]').focus();
+            });
+            syncQuick();
+            document.getElementById('reset').addEventListener('click', function () { F.reset(); });
+            document.getElementById('empty-reset').addEventListener('click', function () { F.reset(); });
+
+            /* Badge gallery */
+            var tones = ['primary', 'success', 'danger', 'warning', 'info', 'secondary'];
+            function row(title, html) { return '<div class="mb-3"><div class="small text-secondary mb-2">' + title + '</div><div class="d-flex flex-wrap gap-2 align-items-center">' + html + '</div></div>'; }
+            document.getElementById('badges').innerHTML =
+                row('Soft (default): <code>badge badge-soft-*</code>', tones.map(function (t) { return UI.badge(t, { tone: t }); }).join('')) +
+                row('Solid: <code>badge-solid-*</code>', tones.map(function (t) { return UI.badge(t, { tone: t, variant: 'solid' }); }).join('')) +
+                row('Outline: <code>badge-outline-*</code>', tones.map(function (t) { return UI.badge(t, { tone: t, variant: 'outline' }); }).join('')) +
+                row('Status with dot: <code>UI.status(key)</code>, edit <code>UI.STATUS</code> in js/ui.js', Object.keys(UI.STATUS).map(function (k) { return UI.status(k); }).join('')) +
+                row('With icon and sizes', UI.badge('Verified', { tone: 'success', icon: 'patch-check' }) + UI.badge('Small', { tone: 'info', size: 'sm' }) + UI.badge('Large', { tone: 'primary', size: 'lg' }) + UI.badge('Due soon', { tone: 'danger', variant: 'solid', icon: 'clock' })) +
+                row('Count: <code>badge badge-count</code>', '<button class="btn btn-action-outline">Inbox <span class="badge badge-count ms-1">3</span></button><button class="btn btn-action-outline" aria-label="Notifications, 12 unread"><i class="bi bi-bell" aria-hidden="true"></i> <span class="badge badge-count ms-1" aria-hidden="true">12</span></button>');
+
+            document.getElementById('tags').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) b.parentNode.remove(); });
+        })();
+    </script>
+</body>
+</html>

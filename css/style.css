@@ -2452,7 +2452,9 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
 }
 
 /* === TMR Flows ============================================================= */
+.tmr-pill-row { display: flex; gap: 0.4rem; overflow-x: auto; flex-wrap: nowrap; }
 
+.tmr-pill,
 .tmr-chip {
   display: inline-flex;
   align-items: center;
@@ -2467,7 +2469,9 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
+.tmr-pill { padding: 0.3rem 0.85rem; font-size: 0.8rem; }
 
+.tmr-pill.active,
 .tmr-chip.active {
   border-color: var(--color-success) !important;
   background: rgba(15, 118, 87, 0.08);
@@ -2487,6 +2491,11 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
 .tmr-chip-select .tmr-chip:focus-visible { outline: 2px solid var(--color-secondary, #0F7657); outline-offset: 2px; }
 /* on a wide screen every choice fits, so there is no "More": all the chips show (on a phone the rest wait under it) */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes tmrPop {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .tmr-pill { animation: tmrPop 220ms ease-out both; }
 }
 [data-bs-theme="dark"] .tmr-cat.active,
 [data-bs-theme="dark"] .tmr-pill.active,
@@ -2535,10 +2544,23 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
   gap: 6px;
   margin-bottom: 14px;
 }
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color, #595855);
+  background: var(--bs-tertiary-bg, #faf8f5);
+  border: 1px solid var(--bs-border-color, rgba(0,0,0,0.1));
+  border-radius: 999px;
+  padding: 3px 9px;
+}
 [data-bs-theme="dark"] .tag {
   background: var(--bs-tertiary-bg);
   border-color: var(--bs-border-color);
   color: var(--bs-secondary-color);
+}
+.time {
+  font-size: 12px;
+  color: var(--color-muted-text, #595855);
 }
 [data-bs-theme="dark"] .gbtn.secondary {
   border-color: rgba(255, 255, 255, 0.15);
@@ -2582,6 +2604,11 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
 }
 [data-bs-theme="dark"] .panel h4 {
   color: #f2f1ee;
+}
+.pdone {
+  color: var(--color-secondary, #0F7657);
+  font-weight: 600;
+  font-size: 12px;
 }
 [data-bs-theme="dark"] .ring span {
   background: #1c1c1a;
@@ -2832,8 +2859,8 @@ input:not(.border-0):focus-visible, select:not(.border-0):focus-visible,
 /* Phase 7: touch targets. The look stays as it is (chips are 31px high like everywhere in the app); an invisible area around
    small controls reaches 44px, and the few controls that are really tiny get a little more size. Phones and tablets only. */
 @media (pointer: coarse) {
-   .btn-sm, .btn-close, .tmr-chip, .btn-link { position: relative; }
-   .btn-sm::after, .btn-close::after, .tmr-chip::after, .btn-link::after {
+  .tmr-toolbar-btn, .btn-sm, .btn-close, .tmr-chip, .btn-link { position: relative; }
+  .tmr-toolbar-btn::after, .btn-sm::after, .btn-close::after, .tmr-chip::after, .btn-link::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
   }
   .form-check:not(.form-switch):not(.form-check-inline) { padding-left: 2rem; }
@@ -2930,7 +2957,7 @@ table th, table td { vertical-align: middle; }
    plain round corner at the same radius. Pills and circles stay round: a squircle on them would flatten the ends. */
 @supports (corner-shape: squircle) {
   .card, .modal-content, .dropdown-menu, .offcanvas-bottom.mobile-bottom-sheet,
-  .form-control, .form-select, .input-group-text {
+  .form-control, .form-select, .input-group-text, .tmr-search-input, .tmr-toolbar-btn, .tmr-add-filter-btn {
     corner-shape: squircle;
   }
 }

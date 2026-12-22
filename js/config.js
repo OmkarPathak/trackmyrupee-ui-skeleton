@@ -35,6 +35,7 @@ window.APP = {
     ]},
     { section: 'Design System', items: [   // remove this section in a real app
       { id: 'styleguide',   label: 'Style guide',  href: 'styleguide.html',   icon: 'palette',      desc: 'Tokens and components' },
+      { id: 'filters',      label: 'Filters & badges', href: 'filters.html',   icon: 'funnel',       desc: 'Filter toolbar, sort, badges, pills' },
       { id: 'patterns',     label: 'Page patterns',href: 'patterns.html',     icon: 'layout-text-window', desc: 'Header, filters, list, empty state' },
       { id: 'landing',      label: 'Public landing',href: 'landing.html',     icon: 'window',       desc: 'Logged-out landing page' },
       { id: 'login',        label: 'Login page',   href: 'login.html',        icon: 'box-arrow-in-right', desc: 'Auth layout (also sign up, reset)' },
@@ -76,6 +77,7 @@ window.APP = {
     ]},
     { title: 'Design System', tiles: [   // remove in a real app
       { label: 'Style guide',   href: 'styleguide.html',    icon: 'palette',      tone: 'primary', id: 'styleguide' },
+      { label: 'Filters',       href: 'filters.html',       icon: 'funnel',       tone: 'success', id: 'filters' },
       { label: 'Patterns',      href: 'patterns.html',      icon: 'layout-text-window', tone: 'info', id: 'patterns' },
     ]},
   ],

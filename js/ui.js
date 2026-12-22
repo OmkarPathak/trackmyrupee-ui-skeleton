@@ -7,6 +7,7 @@
  *   UI.confirm({ title: 'Delete expense?', message: '...', confirmLabel: 'Delete', tone: 'danger' })
  *     .then(ok => { if (ok) ... });                               // tone: 'danger' (red) | 'primary' (green)
  *   UI.setLoading(button, true, 'Saving...');  UI.setLoading(button, false);
+ *   UI.badge('Paid', { tone: 'success' });  UI.status('overdue');   // badge HTML strings (see the Badges section below)
  *
  * Declarative confirm (no JS needed): put data-confirm on a button, link or submit button.
  *   <button data-confirm="Delete this item?" data-confirm-title="Delete" data-confirm-label="Delete" data-confirm-tone="danger">
@@ -113,5 +114,24 @@
     }
   }
 
-  window.UI = { toast: toast, confirm: confirmDialog, setLoading: setLoading };
+
+  /* ---------- Badges ----------
+   *   UI.badge('Paid', { tone: 'success' })                        soft badge (default)
+   *   UI.badge('Overdue', { tone: 'danger', variant: 'solid', dot: true, icon: 'exclamation-circle' })
+   *   UI.status('paid')                                            badge from the STATUS map below (edit it for your app)
+   * variant: soft | solid | outline.  Text is always escaped. */
+  var STATUS = {
+    paid: { label: 'Paid', tone: 'success' }, pending: { label: 'Pending', tone: 'warning' }, overdue: { label: 'Overdue', tone: 'danger' },
+    active: { label: 'Active', tone: 'success' }, paused: { label: 'Paused', tone: 'secondary' }, draft: { label: 'Draft', tone: 'secondary' },
+    new: { label: 'New', tone: 'info' }
+  };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function badge(text, o) {
+    o = o || {}; var tone = o.tone || 'secondary', v = o.variant || 'soft';
+    var cls = 'badge ' + (v === 'solid' ? 'badge-solid-' : v === 'outline' ? 'badge-outline-' : 'badge-soft-') + tone + (o.dot ? ' badge-dot' : '') + (o.size ? ' badge-' + o.size : '');
+    return '<span class="' + cls + '">' + (o.icon ? '<i class="bi bi-' + esc(o.icon) + '" aria-hidden="true"></i>' : '') + esc(text) + '</span>';
+  }
+  function status(key, o) { var s = STATUS[key] || { label: key, tone: 'secondary' }; return badge(s.label, Object.assign({ tone: s.tone, dot: true }, o || {})); }
+
+  window.UI = { toast: toast, confirm: confirmDialog, setLoading: setLoading, badge: badge, status: status, STATUS: STATUS };
 })();
