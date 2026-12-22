@@ -1,0 +1,225 @@
+/* Auth pages (login, sign up, forgot password): split layout with a dark marketing panel and the form card.
+   Copied from TrackMyRupee's account/auth_base.html. Auth pages always use the light theme. */
+
+body {
+    font-family: 'Inter', 'DM Sans', sans-serif;
+    background-color: #ffffff;
+    color: #1a1a18;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+.auth-container {
+    min-height: 100vh;
+}
+
+.auth-marketing-side {
+    background-color: #1a1a18;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.auth-marketing-side::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 60%;
+    height: 60%;
+    background: rgba(var(--bs-primary-rgb), 0.1);
+    border-radius: 50%;
+    filter: blur(80px);
+}
+
+.auth-form-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 3rem 2rem 3rem;
+    background-color: #ffffff;
+    color: #1a1a18;
+    min-height: 100vh;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+}
+
+.marketing-headline {
+    font-family: 'Instrument Serif', sans-serif;
+    font-size: 3rem; /* Reduced from 3.5rem */
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.marketing-subheadline {
+    font-size: 1.25rem;
+    opacity: 0.8;
+    max-width: 450px;
+}
+
+/* Login and signup use the app's primary action colour (the same green as the primary buttons inside the app). */
+:root {
+    --auth-primary: var(--color-secondary, #0F7657);
+    --auth-primary-dark: var(--color-secondary-dark, #0A5C42);
+    --auth-primary-rgb: 15, 118, 87;
+}
+
+/* BRAND MATCHED BUTTON & TYPOGRAPHY STYLES */
+body {
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.auth-card h2 {
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--tmr-ink-900, #1a1a18);
+}
+
+.form-label {
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tmr-ink-900, #1a1a18);
+}
+
+.form-control-xl {
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    padding: 0.85rem 1rem 0.85rem 2.5rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--tmr-surface-3, #EBEBEA);
+    background-color: #ffffff;
+    color: var(--tmr-ink-900, #1a1a18);
+    transition: all 0.2s ease;
+}
+.form-control-xl:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 4px rgba(var(--auth-primary-rgb), 0.15);
+    outline: none;
+}
+
+/* Links, checkboxes, switches and the social icon follow the same colour */
+.auth-card a:not(.btn) {
+    color: var(--auth-primary);
+}
+.auth-card a:not(.btn):hover {
+    color: var(--auth-primary-dark);
+    text-decoration: underline !important;
+}
+.auth-card .form-check-input:checked {
+    background-color: var(--auth-primary);
+    border-color: var(--auth-primary);
+}
+.auth-card .form-check-input:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--auth-primary-rgb), 0.2);
+}
+.auth-card .btn-action-cancel .bi-google { color: var(--auth-primary) !important; }
+
+.auth-illustration-wrapper {
+    max-width: 420px;
+    width: 100%;
+    margin: 1.5rem 0 1rem 0;
+    mix-blend-mode: lighten;
+    transition: transform 0.3s ease;
+}
+.auth-illustration-wrapper:hover {
+    transform: translateY(-4px);
+}
+.auth-illustration-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: lighten;
+}
+
+.auth-inline-illustration {
+    width: 100px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1A1A18;
+    padding: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: block;
+}
+.auth-inline-illustration img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    html, body {
+        background-color: #ffffff !important;
+        color: #1a1a18 !important;
+    }
+    input,
+    select,
+    textarea,
+    .form-control,
+    .form-control-xl,
+    .form-control-lg,
+    .form-control-sm,
+    .form-select {
+        font-size: 16px !important;
+        touch-action: manipulation;
+    }
+    .auth-container,
+    .auth-form-side {
+        background-color: #ffffff !important;
+        color: #1a1a18 !important;
+        padding: 1.5rem 1.25rem 2rem 1.25rem;
+        min-height: 100vh;
+        justify-content: center;
+    }
+    .auth-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    .auth-inline-illustration {
+        width: 90px;
+        height: 62px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-form-side {
+        padding: 1rem 0.85rem 1.5rem 0.85rem;
+    }
+    .form-control-xl {
+        padding: 0.75rem 0.85rem 0.75rem 2.25rem !important;
+        font-size: 16px !important;
+    }
+    .auth-inline-illustration {
+        width: 82px;
+        height: 56px;
+        border-radius: 10px;
+    }
+    .auth-card h2 {
+        font-size: 1.35rem !important;
+    }
+}

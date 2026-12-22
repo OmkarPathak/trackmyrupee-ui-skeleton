@@ -7,7 +7,7 @@ A **no-build, static HTML/CSS/JS starter** carrying the TrackMyRupee design lang
 ![Desktop](docs/screenshots/desktop-light.png)
 ![Mobile](docs/screenshots/mobile-light.png)
 
-More: [style guide](docs/screenshots/styleguide-light.png) · [page patterns](docs/screenshots/patterns-light.png) · [toasts](docs/screenshots/styleguide-toasts.png) · [confirm dialog](docs/screenshots/styleguide-confirm.png) · [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
+More: [login](docs/screenshots/auth-login.png) · [sign up (mobile)](docs/screenshots/auth-signup-mobile.png) · [public landing](docs/screenshots/public-landing.png) · [style guide](docs/screenshots/styleguide-light.png) · [page patterns](docs/screenshots/patterns-light.png) · [toasts](docs/screenshots/styleguide-toasts.png) · [confirm dialog](docs/screenshots/styleguide-confirm.png) · [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
 
 ---
 
@@ -31,6 +31,19 @@ Then, in this order:
 3. **Colours**: edit the CSS variables in `:root` at the top of `css/style.css` (e.g. `--color-primary`, `--color-secondary`).
 4. **Pages**: add pages as described below.
 5. **Backend**: when you integrate a framework (Django, Rails, Next, ...), turn `page-template.html` into your base layout and keep `js/layout.js` + `js/config.js` or port the markup into your own nav template (class names are the contract; see *How the shell works*).
+
+## Auth & public pages (logged-out side)
+
+| Page | What it is |
+|---|---|
+| `login.html`, `signup.html`, `forgot-password.html` | Split layout: dark marketing panel (desktop only) + form card, with show/hide password. Always light theme, as in TrackMyRupee. Forms are static: wire `action`/`method` to your backend. |
+| `landing.html` | Public page: top bar, hero, feature cards, pricing, closing CTA, footer. |
+
+Edit the content in **`js/config.js`**:
+- `public`: logo, top-bar links, Login / Start Free buttons, footer columns and footnote (rendered by `js/public-layout.js`).
+- `auth`: headline, sub-headline, bullet points and proof line for the marketing panel (rendered by `js/auth-layout.js`).
+
+To make another public page (pricing, about, ...), copy `landing.html`, keep `<div id="public-nav">` / `<div id="public-footer">` and the `config.js` + `public-layout.js` scripts, and replace the `<main>` sections. Section styles (`.pub-hero`, `.pub-card`, ...) are in `css/public.css`. Auth styles are in `css/auth.css`.
 
 ## Style guide & page patterns (open these first)
 
@@ -124,6 +137,8 @@ For the page body, the layout is:
 
 ```
 index.html, *.html      Home (sample content) and stub pages, one per nav item
+login.html, signup.html, forgot-password.html   Auth pages
+landing.html            Public landing page
 styleguide.html         Tokens + component reference
 patterns.html           Copy-paste page patterns
 page-template.html      Copy this for new pages
@@ -132,9 +147,14 @@ js/layout.js            Renders the shell from config.js
 js/sidebar.js           Sidebar collapse, scroll memory, ⌘K finder behaviour
 js/app.js               Light/dark theme toggle
 js/ui.js                Toasts, confirm dialog, button loading state
+js/public-layout.js     Renders the public top bar, mobile menu and footer
+js/auth-layout.js       Fills the auth pages' marketing panel
+js/password-toggle.js   Show/hide password
 css/style.css           TrackMyRupee design system (tokens, components, dark mode)
 css/base.css            Action buttons and global helpers
 css/patterns.css        Page header, filter bar, list rows, empty state, skeleton
+css/auth.css            Login / sign up / reset layout
+css/public.css          Landing page sections
 css/metric_card.css     Metric card styles
 css/toasts.css          Toast styles
 vendor/                 Bootstrap, Bootstrap Icons, fonts (self-hosted)
@@ -144,5 +164,6 @@ docs/screenshots/       Reference screenshots
 
 ## Notes
 
-- `css/style.css` is TrackMyRupee's full stylesheet, so it also contains styles for TrackMyRupee-only screens (calendar, budgets, ...). It's left whole to guarantee an exact match; prune once your app settles.
+- **`css/style.css` is pruned.** It is TrackMyRupee's stylesheet with every rule removed that no page or script in this skeleton uses (180 KB → ~97 KB); tokens, dark mode and everything the shell, style guide, patterns, auth and landing pages use are kept. Verified pixel-identical to the full stylesheet across all pages, light/dark, desktop/mobile and the interactive states (menus, sheets, dialogs, toasts).
+- **If you use a TrackMyRupee class that was pruned** (for example a calendar, budget or wizard style), copy that rule from TrackMyRupee's `static/style.css` into your own CSS file. To prune again later, run [PurgeCSS](https://purgecss.com) over your pages and scripts.
 - Hard-coded sample data (names, amounts) is placeholder only.

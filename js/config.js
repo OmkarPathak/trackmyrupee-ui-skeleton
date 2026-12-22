@@ -36,6 +36,8 @@ window.APP = {
     { section: 'Design System', items: [   // remove this section in a real app
       { id: 'styleguide',   label: 'Style guide',  href: 'styleguide.html',   icon: 'palette',      desc: 'Tokens and components' },
       { id: 'patterns',     label: 'Page patterns',href: 'patterns.html',     icon: 'layout-text-window', desc: 'Header, filters, list, empty state' },
+      { id: 'landing',      label: 'Public landing',href: 'landing.html',     icon: 'window',       desc: 'Logged-out landing page' },
+      { id: 'login',        label: 'Login page',   href: 'login.html',        icon: 'box-arrow-in-right', desc: 'Auth layout (also sign up, reset)' },
     ]},
     { section: 'Settings', items: [
       { id: 'settings',     label: 'Settings',     href: 'settings.html',     icon: 'gear',         desc: 'Profile and preferences' },
@@ -83,4 +85,27 @@ window.APP = {
     { label: 'Settings', href: 'settings.html', icon: 'gear',             tone: 'secondary' },
     { label: 'Theme',    theme: true,            tone: 'primary' },
   ],
+
+  // Public (logged-out) site: top bar + footer rendered by js/public-layout.js on landing.html and any page that loads it.
+  public: {
+    logo: 'img/icon.svg',
+    nav: [ { label: 'Features', href: 'landing.html#features' }, { label: 'Pricing', href: 'landing.html#pricing' }, { label: 'Live Demo', href: 'index.html' } ],
+    login: { label: 'Login', href: 'login.html' },
+    cta:   { label: 'Start Free', href: 'signup.html' },
+    tagline: 'One line about what your product does.',
+    footer: [   // columns of links
+      { title: 'Product', links: [ { label: 'Features', href: 'landing.html#features' }, { label: 'Pricing', href: 'landing.html#pricing' }, { label: 'Live Demo', href: 'index.html' } ] },
+      { title: 'Company', links: [ { label: 'About', href: '#' }, { label: 'Contact', href: '#' } ] },
+      { title: 'Legal',   links: [ { label: 'Privacy', href: '#' }, { label: 'Terms', href: '#' }, { label: 'Security', href: '#' } ] },
+    ],
+    footnote: 'Made with care.',
+  },
+
+  // Auth pages (login.html, signup.html, forgot-password.html) marketing panel
+  auth: {
+    headline: 'A calm, clear start for your product.',
+    subheadline: 'Replace this with one sentence that tells people why they should sign in.',
+    points: [ 'First benefit goes here', 'Second benefit goes here', 'Third benefit goes here' ],
+    proof: 'Trusted by teams everywhere',
+  },
 };

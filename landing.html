@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MyApp | Public landing page</title>
+    <meta name="theme-color" content="#0F7657">
+    <link rel="icon" href="img/favicon.ico">
+    <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fonts.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/public.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <script src="js/config.js"></script>
+    <div id="public-nav"></div>
+
+    <main class="flex-grow-1">
+        <section class="pub-hero text-center">
+            <div class="container">
+                <span class="pub-eyebrow">Your tagline here</span>
+                <h1 class="pub-title">A headline that says <em>what you do</em></h1>
+                <p class="pub-lede">One or two sentences that explain the product to a stranger. Keep it plain and specific.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="signup.html" class="btn btn-action-primary btn-lg-cta">Start Free</a>
+                    <a href="index.html" class="btn btn-action-cancel btn-lg-cta">See the live demo</a>
+                </div>
+                <ul class="pub-proof list-unstyled d-flex flex-wrap justify-content-center gap-2 mt-4 mb-0">
+                    <li>No credit card</li><li>Works offline</li><li>Your data stays yours</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="pub-section" id="features">
+            <div class="container">
+                <h2 class="pub-h2 text-center">Everything you need</h2>
+                <p class="text-center text-secondary mb-5">A short sentence introducing the feature grid.</p>
+                <div class="row g-4">
+                    <div class="col-md-4"><div class="pub-card"><div class="pub-icon"><i class="bi bi-lightning-charge"></i></div><h3>Fast</h3><p>Describe the first feature in one or two lines.</p></div></div>
+                    <div class="col-md-4"><div class="pub-card"><div class="pub-icon"><i class="bi bi-shield-check"></i></div><h3>Private</h3><p>Describe the second feature in one or two lines.</p></div></div>
+                    <div class="col-md-4"><div class="pub-card"><div class="pub-icon"><i class="bi bi-graph-up-arrow"></i></div><h3>Clear</h3><p>Describe the third feature in one or two lines.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pub-section pub-section--alt" id="pricing">
+            <div class="container">
+                <h2 class="pub-h2 text-center">Simple pricing</h2>
+                <p class="text-center text-secondary mb-5">Start free. Upgrade when you need more.</p>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-5 col-lg-4"><div class="pub-card h-100"><span class="tmr-tier tmr-tier--free">FREE</span><div class="pub-price">₹0<small>/month</small></div>
+                        <ul class="list-unstyled pub-list"><li><i class="bi bi-check2"></i> Core features</li><li><i class="bi bi-check2"></i> One workspace</li></ul>
+                        <a href="signup.html" class="btn btn-action-cancel w-100">Get started</a></div></div>
+                    <div class="col-md-5 col-lg-4"><div class="pub-card pub-card--featured h-100"><span class="tmr-tier tmr-tier--pro">PRO</span><div class="pub-price">₹199<small>/month</small></div>
+                        <ul class="list-unstyled pub-list"><li><i class="bi bi-check2"></i> Everything in Free</li><li><i class="bi bi-check2"></i> Unlimited workspaces</li></ul>
+                        <a href="signup.html" class="btn btn-action-primary w-100">Start Pro</a></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pub-section text-center">
+            <div class="container"><h2 class="pub-h2">Ready to start?</h2><p class="text-secondary mb-4">A closing line that nudges the visitor to act.</p>
+                <a href="signup.html" class="btn btn-action-primary btn-lg-cta">Create your free account</a></div>
+        </section>
+    </main>
+
+    <div id="public-footer"></div>
+    <script src="js/public-layout.js"></script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
