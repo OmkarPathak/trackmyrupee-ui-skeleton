@@ -7,7 +7,7 @@ A **no-build, static HTML/CSS/JS starter** carrying the TrackMyRupee design lang
 ![Desktop](docs/screenshots/desktop-light.png)
 ![Mobile](docs/screenshots/mobile-light.png)
 
-More: [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
+More: [style guide](docs/screenshots/styleguide-light.png) · [page patterns](docs/screenshots/patterns-light.png) · [toasts](docs/screenshots/styleguide-toasts.png) · [confirm dialog](docs/screenshots/styleguide-confirm.png) · [dark](docs/screenshots/desktop-dark.png) · [collapsed sidebar](docs/screenshots/desktop-collapsed.png) · [⌘K finder](docs/screenshots/desktop-search.png) · [mobile More sheet](docs/screenshots/mobile-more-sheet.png) · [mobile Add sheet](docs/screenshots/mobile-add-sheet.png)
 
 ---
 
@@ -32,6 +32,46 @@ Then, in this order:
 4. **Pages**: add pages as described below.
 5. **Backend**: when you integrate a framework (Django, Rails, Next, ...), turn `page-template.html` into your base layout and keep `js/layout.js` + `js/config.js` or port the markup into your own nav template (class names are the contract; see *How the shell works*).
 
+## Style guide & page patterns (open these first)
+
+- **`styleguide.html`**: colour tokens (read live from the CSS, so they follow dark mode), radius scale, typography, buttons, forms, badges, alerts, tabs, tables, toasts and the confirm dialog.
+- **`patterns.html`**: copy-paste blocks: page header + filter bar + list rows, empty state, skeleton loading, confirm-delete on a row.
+
+Both are linked under **Design System** in the sidebar and More sheet. Delete that section from `js/config.js` (and the two pages) in a real app.
+
+## Helpers: `js/ui.js`
+
+```js
+UI.toast('Saved', { tone: 'success' });                        // success | danger | warning | info
+UI.toast('Expense deleted', { action: { label: 'Undo', onClick: () => restore() }, ms: 6000 });
+
+UI.confirm({ title: 'Delete expense?', message: 'This cannot be undone.', confirmLabel: 'Delete', tone: 'danger' })
+  .then(ok => { if (ok) remove(); });                          // tone: 'danger' (red) | 'primary' (green)
+
+UI.setLoading(btn, true, 'Saving...');  UI.setLoading(btn, false);
+```
+
+Confirm without writing JS: add `data-confirm` to a button or link.
+
+```html
+<!-- inside a <form>: submits after the user confirms. On a link: navigates. Otherwise fires a "confirmed" event. -->
+<button type="submit" class="btn btn-action-danger"
+        data-confirm="Delete this item?" data-confirm-title="Delete item"
+        data-confirm-label="Delete" data-confirm-tone="danger">Delete</button>
+```
+
+The confirm modal is created on first use, so there is nothing to add to your page. Toasts appear top-right on desktop and above the bottom bar on phones (`css/toasts.css`).
+
+## Page patterns (`css/patterns.css`)
+
+| Class | Use |
+|---|---|
+| `.page-header` (+ `.page-actions`) | Title + subtitle left, action buttons right; wraps on phones |
+| `.filter-bar` (+ `.filter-search`, `.tmr-chip-row` / `.tmr-chip`) | Search + filter chips in one rounded bar |
+| `.list-row` (+ `.list-icon`, `.list-main`, `.list-title`, `.list-meta`) | Icon badge, title/meta, amount |
+| `.empty-state` (+ `.empty-icon`) | Centered empty or no-results message with a call to action |
+| `.skeleton-block` (+ `.skeleton-line`, `.skeleton-title`, `.skeleton-circle`) | Shimmer placeholders while loading |
+
 ## Adding a page
 
 1. Copy `page-template.html` to e.g. `reports.html`.
@@ -43,7 +83,7 @@ Then, in this order:
    ```
 4. Put your content inside `<div class="main-content-container">`.
 
-Every page includes the same few lines: `js/config.js` and `js/layout.js` first in `<body>` (they render the shell), and `bootstrap.bundle.min.js`, `js/sidebar.js`, `js/app.js` at the end. `page-template.html` has them all.
+Every page includes the same few lines: `js/config.js` and `js/layout.js` first in `<body>` (they render the shell), and `bootstrap.bundle.min.js`, `js/sidebar.js`, `js/app.js`, `js/ui.js` at the end. `page-template.html` has them all.
 
 ## `js/config.js` reference
 
@@ -84,13 +124,17 @@ For the page body, the layout is:
 
 ```
 index.html, *.html      Home (sample content) and stub pages, one per nav item
+styleguide.html         Tokens + component reference
+patterns.html           Copy-paste page patterns
 page-template.html      Copy this for new pages
 js/config.js            Navigation + app settings (edit this)
 js/layout.js            Renders the shell from config.js
 js/sidebar.js           Sidebar collapse, scroll memory, ⌘K finder behaviour
 js/app.js               Light/dark theme toggle
+js/ui.js                Toasts, confirm dialog, button loading state
 css/style.css           TrackMyRupee design system (tokens, components, dark mode)
 css/base.css            Action buttons and global helpers
+css/patterns.css        Page header, filter bar, list rows, empty state, skeleton
 css/metric_card.css     Metric card styles
 css/toasts.css          Toast styles
 vendor/                 Bootstrap, Bootstrap Icons, fonts (self-hosted)

@@ -33,6 +33,10 @@ window.APP = {
     { section: 'Insights', items: [
       { id: 'analytics',    label: 'Analytics',    href: 'analytics.html',    icon: 'bar-chart-line', desc: 'Charts and trends' },
     ]},
+    { section: 'Design System', items: [   // remove this section in a real app
+      { id: 'styleguide',   label: 'Style guide',  href: 'styleguide.html',   icon: 'palette',      desc: 'Tokens and components' },
+      { id: 'patterns',     label: 'Page patterns',href: 'patterns.html',     icon: 'layout-text-window', desc: 'Header, filters, list, empty state' },
+    ]},
     { section: 'Settings', items: [
       { id: 'settings',     label: 'Settings',     href: 'settings.html',     icon: 'gear',         desc: 'Profile and preferences' },
     ]},
@@ -67,6 +71,10 @@ window.APP = {
       { label: 'Investments',   href: 'investments.html',   icon: 'graph-up-arrow', tone: 'success' },
       { label: 'Goals',         href: 'goals.html',         icon: 'bullseye',     tone: 'success' },
       { label: 'Guided Setup',  href: 'guided.html',        icon: 'diagram-3',    tone: 'info' },
+    ]},
+    { title: 'Design System', tiles: [   // remove in a real app
+      { label: 'Style guide',   href: 'styleguide.html',    icon: 'palette',      tone: 'primary', id: 'styleguide' },
+      { label: 'Patterns',      href: 'patterns.html',      icon: 'layout-text-window', tone: 'info', id: 'patterns' },
     ]},
   ],
   moreFooter: [   // small tiles at the bottom of the "More" sheet (theme: true = the light/dark switch)

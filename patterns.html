@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Page patterns | MyApp</title>
+    <meta name="theme-color" content="#0F7657">
+    <link rel="icon" href="img/favicon.ico">
+    <script>
+        /* Apply the saved theme before first paint (light unless the person chose otherwise) */
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');
+    </script>
+    <link rel="preload" href="vendor/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="vendor/bootstrap-icons/fonts/bootstrap-icons.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fonts.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/metric_card.css">
+    <link rel="stylesheet" href="css/toasts.css">
+    <link rel="stylesheet" href="css/patterns.css">
+</head>
+<body class="d-flex flex-column min-vh-100 is-authenticated has-sidebar" data-page="patterns">
+    <!-- The shell (sidebar, top bar, mobile bottom bar, sheets) is rendered from js/config.js -->
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main class="container pt-2 pt-lg-4 pb-4 flex-grow-1">
+        <div class="main-content-container">
+            <div class="page-header">
+                <div><h1>Page patterns</h1><p>Copy these blocks into new pages. Plain HTML with classes from <code>css/patterns.css</code>.</p></div>
+            </div>
+
+            <h2 class="h5 fw-bold mb-3">1. Page header + filter bar + list</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
+                <div class="page-header">
+                    <div><h1>Expenses</h1><p>Everything you spent this month.</p></div>
+                    <div class="page-actions"><button class="btn btn-action-outline"><i class="bi bi-download me-1"></i>Export</button><button class="btn btn-action-primary"><i class="bi bi-plus-lg me-1"></i>Add expense</button></div>
+                </div>
+                <div class="filter-bar">
+                    <div class="filter-search input-group"><span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span><input class="form-control border-start-0" placeholder="Search" id="pt-search"></div>
+                    <div class="tmr-chip-row" id="pt-chips"><button class="tmr-chip active" data-f="all">All</button><button class="tmr-chip" data-f="food">Food</button><button class="tmr-chip" data-f="bills">Bills</button><button class="tmr-chip" data-f="travel">Travel</button></div>
+                </div>
+                <div id="pt-list">
+                    <div class="list-row" data-c="food"><div class="list-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cup-hot"></i></div><div class="list-main"><div class="list-title">Groceries</div><div class="list-meta">22 Dec · Food</div></div><div class="fw-semibold text-danger">−₹2,350</div></div>
+                    <div class="list-row" data-c="bills"><div class="list-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-lightning-charge"></i></div><div class="list-main"><div class="list-title">Electricity bill</div><div class="list-meta">20 Dec · Bills</div></div><div class="fw-semibold text-danger">−₹1,820</div></div>
+                    <div class="list-row" data-c="travel"><div class="list-icon bg-info bg-opacity-10 text-info"><i class="bi bi-train-front"></i></div><div class="list-main"><div class="list-title">Metro card</div><div class="list-meta">18 Dec · Travel</div></div><div class="fw-semibold text-danger">−₹500</div></div>
+                    <div class="list-row" data-c="food"><div class="list-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cup-hot"></i></div><div class="list-main"><div class="list-title">Dinner out</div><div class="list-meta">17 Dec · Food</div></div><div class="fw-semibold text-danger">−₹1,150</div></div>
+                </div>
+                <div class="empty-state d-none" id="pt-empty-filter"><div class="empty-icon"><i class="bi bi-funnel"></i></div><h2>No matches</h2><p>Try a different search or clear the filters.</p></div>
+            </div></div>
+
+            <h2 class="h5 fw-bold mb-3">2. Empty state</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4"><div class="empty-state">
+                <div class="empty-icon"><i class="bi bi-bullseye"></i></div><h2>No savings goals yet</h2>
+                <p>Set up a goal to track your savings for a vacation, an emergency fund or a new gadget.</p>
+                <a href="#" class="btn btn-action-primary"><i class="bi bi-plus-lg me-1"></i>Create your first goal</a>
+            </div></div></div>
+
+            <h2 class="h5 fw-bold mb-3">3. Skeleton loading</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
+                <button class="btn btn-action-outline mb-3" id="pt-load">Simulate loading</button>
+                <div id="pt-skel" class="d-none">
+                    <div class="skeleton-block skeleton-title"></div>
+                    <div class="d-flex align-items-center gap-3 mb-3"><div class="skeleton-block skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-block skeleton-line w-50"></div><div class="skeleton-block skeleton-line w-25 mb-0"></div></div></div>
+                    <div class="d-flex align-items-center gap-3 mb-3"><div class="skeleton-block skeleton-circle"></div><div class="flex-grow-1"><div class="skeleton-block skeleton-line w-75"></div><div class="skeleton-block skeleton-line w-25 mb-0"></div></div></div>
+                </div>
+                <div id="pt-real"><div class="list-row"><div class="list-icon bg-success bg-opacity-10 text-success"><i class="bi bi-wallet2"></i></div><div class="list-main"><div class="list-title">Salary</div><div class="list-meta">21 Dec · Income</div></div><div class="fw-semibold text-success">+₹1,25,000</div></div></div>
+            </div></div>
+
+            <h2 class="h5 fw-bold mb-3">4. Confirm delete + toast on a list row</h2>
+            <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
+                <div class="list-row" id="pt-row"><div class="list-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-arrow-repeat"></i></div><div class="list-main"><div class="list-title">Netflix</div><div class="list-meta">Monthly · ₹649</div></div>
+                    <button class="btn btn-sm btn-outline-secondary" id="pt-del" data-confirm="Delete the Netflix subscription? This cannot be undone." data-confirm-title="Delete subscription"><i class="bi bi-trash"></i></button></div>
+            </div></div>
+
+        </div>
+    </main>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        (function () {
+            var chips = document.querySelectorAll('#pt-chips .tmr-chip'), rows = document.querySelectorAll('#pt-list .list-row'), q = document.getElementById('pt-search'), f = 'all';
+            function apply() {
+                var n = 0, s = q.value.toLowerCase();
+                rows.forEach(function (r) { var ok = (f === 'all' || r.dataset.c === f) && r.textContent.toLowerCase().indexOf(s) >= 0; r.classList.toggle('d-none', !ok); if (ok) n++; });
+                document.getElementById('pt-empty-filter').classList.toggle('d-none', n > 0);
+            }
+            chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); f = c.dataset.f; apply(); }); });
+            q.addEventListener('input', apply);
+            document.getElementById('pt-load').addEventListener('click', function () {
+                var s = document.getElementById('pt-skel'), r = document.getElementById('pt-real'); s.classList.remove('d-none'); r.classList.add('d-none');
+                setTimeout(function () { s.classList.add('d-none'); r.classList.remove('d-none'); }, 2000);
+            });
+            document.getElementById('pt-del').addEventListener('confirmed', function () { document.getElementById('pt-row').remove(); UI.toast('Subscription deleted', { tone: 'danger' }); });
+        })();
+    </script>
+
+</body>
+</html>
