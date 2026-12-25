@@ -70,6 +70,8 @@
                 <div class="col-md-6"><label class="form-label fw-semibold" for="sg-d">Invalid</label><input id="sg-d" class="form-control is-invalid" value="Oops"><div class="invalid-feedback">This field is required.</div></div>
                 <div class="col-12"><span class="form-label fw-semibold d-block" id="sg-chips-l">Chips</span>
                     <div class="tmr-chip-select"><div class="tmr-chip-row" role="group" aria-label="Category"><button type="button" class="tmr-chip active" aria-pressed="true">Food</button><button type="button" class="tmr-chip" aria-pressed="false">Travel</button><button type="button" class="tmr-chip" aria-pressed="false">Bills</button></div></div></div>
+                <div class="col-12"><span class="form-label fw-semibold d-block" id="sg-tiles-l">Choice tiles</span>
+                    <div class="payment-method-selector" role="radiogroup" aria-labelledby="sg-tiles-l" id="sg-tiles"><label class="payment-method-item active"><input class="visually-hidden" type="radio" name="sg-pay" value="Cash" checked><span class="icon-wrapper"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><span class="label">Cash</span></label><label class="payment-method-item"><input class="visually-hidden" type="radio" name="sg-pay" value="Credit card"><span class="icon-wrapper"><i class="bi bi-credit-card" aria-hidden="true"></i></span><span class="label">Credit card</span></label><label class="payment-method-item"><input class="visually-hidden" type="radio" name="sg-pay" value="Debit card"><span class="icon-wrapper"><i class="bi bi-card-checklist" aria-hidden="true"></i></span><span class="label">Debit card</span></label><label class="payment-method-item"><input class="visually-hidden" type="radio" name="sg-pay" value="UPI"><span class="icon-wrapper"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span><span class="label">UPI</span></label><label class="payment-method-item"><input class="visually-hidden" type="radio" name="sg-pay" value="Net banking"><span class="icon-wrapper"><i class="bi bi-bank" aria-hidden="true"></i></span><span class="label">Net banking</span></label></div></div>
                 <div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="sg-e" checked><label class="form-check-label" for="sg-e">Checkbox</label></div>
                     <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="sg-f" checked><label class="form-check-label" for="sg-f">Switch</label></div></div>
             </form></div></div>
@@ -114,13 +116,14 @@
     <script src="js/ui.js"></script>
     <script>
         (function () {
+            document.getElementById('sg-tiles').addEventListener('change', function (e) { this.querySelectorAll('.payment-method-item').forEach(function (l) { l.classList.toggle('active', l.contains(e.target)); }); });
             var colors = [['--color-primary','Primary / ink'],['--color-secondary','Secondary (brand green)'],['--color-success','Success'],['--color-danger','Danger'],['--color-warning','Warning'],['--color-info-text','Info text'],['--color-muted-text','Muted text'],['--bs-body-bg','Page'],['--bs-tertiary-bg','Tertiary'],['--bs-border-color','Border']];
             function render() {
                 var css = getComputedStyle(document.documentElement);
                 document.getElementById('sg-colors').innerHTML = colors.map(function (c) {
                     return '<div class="col-6 col-md-3 col-xl-2"><div class="rounded-3 border" style="height:64px;background:var(' + c[0] + ')"></div><div class="small fw-semibold mt-1">' + c[1] + '</div><code class="small">' + c[0] + '</code><div class="small text-muted">' + css.getPropertyValue(c[0]).trim() + '</div></div>';
                 }).join('');
-                document.getElementById('sg-radii').innerHTML = ['xs','sm','md','lg','xl','pill'].map(function (r) {
+                document.getElementById('sg-radii').innerHTML = ['xs','sm','input','md','lg','xl','pill'].map(function (r) {
                     return '<div class="text-center"><div class="border bg-body-tertiary" style="width:84px;height:56px;border-radius:var(--r-' + r + ')"></div><code class="small">--r-' + r + '</code><div class="small text-muted">' + css.getPropertyValue('--r-' + r).trim() + '</div></div>';
                 }).join('');
             }

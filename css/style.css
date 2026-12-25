@@ -66,8 +66,8 @@ body {
   box-shadow: none !important;
   /* box-shadow: 0 0 0 0.03rem rgba(15, 118, 87, 0.15) !important; */
   border: 0.1px solid var(--bs-border-color-translucent) !important;
-  border-radius: 18px !important;
-  --bs-card-border-radius: 18px;
+  border-radius: var(--r-lg) !important;
+  --bs-card-border-radius: var(--r-lg);
 }
 
 [data-bs-theme="dark"] .glass-card {
@@ -91,7 +91,7 @@ body {
 /* --- Authenticated Sidebar Page Table Container Refinements --- */
 body.has-sidebar .table-responsive {
   background-color: #fcfbfa !important;
-  border-radius: 16px;
+  border-radius: var(--r-lg);
   border: 1px solid rgba(0, 0, 0, 0.05) !important;
   overflow-x: auto;
 }
@@ -808,6 +808,29 @@ html[data-bs-theme="dark"],
 [data-bs-theme="dark"] .pay-upi { background-color: rgba(var(--bs-warning-rgb), 0.15); color: var(--color-warning-text); }
 [data-bs-theme="dark"] .pay-netbanking { background-color: rgba(var(--bs-success-rgb), 0.15); color: var(--color-success-text); }
 
+/* Payment Method Badges */
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.pay-cash { background-color: #E6F4EF; color: var(--color-success-text, #0F7657); }
+.pay-credit-card { background-color: #EBF3FC; color: var(--color-info-text, #1E65B5); }
+.pay-debit-card { background-color: #EBF3FC; color: var(--color-info-text, #1E65B5); }
+.pay-upi { background-color: #FDF4E7; color: var(--color-warning-text, #9C5400); }
+.pay-netbanking { background-color: #E6F4EF; color: var(--color-success-text, #0F7657); }
+
+[data-bs-theme="dark"] .pay-cash { background-color: rgba(var(--bs-success-rgb), 0.15); color: var(--color-success-text); }
+[data-bs-theme="dark"] .pay-credit-card { background-color: rgba(133, 183, 235, 0.15); color: var(--color-info-text); }
+[data-bs-theme="dark"] .pay-debit-card { background-color: rgba(133, 183, 235, 0.15); color: var(--color-info-text); }
+[data-bs-theme="dark"] .pay-upi { background-color: rgba(var(--bs-warning-rgb), 0.15); color: var(--color-warning-text); }
+[data-bs-theme="dark"] .pay-netbanking { background-color: rgba(var(--bs-success-rgb), 0.15); color: var(--color-success-text); }
+
 /* The plan badge (Free / Plus / Pro) beside the user's name: readable on both themes, one colour per plan */
 .tmr-tier { display: inline-flex; align-items: center; justify-content: center; padding: .28rem .7rem; border-radius: 50rem;
   font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; line-height: 1; border: 1px solid transparent; }
@@ -866,7 +889,7 @@ html[data-bs-theme="dark"],
 
 [data-bs-theme="dark"] .badge-soft-danger {
   background-color: rgba(248, 113, 113, 0.18);
-  color: #f87171;
+  color: #fca5a5;
   border: 1px solid rgba(248, 113, 113, 0.25);
 }
 
@@ -1609,6 +1632,81 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
 
 /* Selected State */
 
+/* --- Choice tiles: icon over a label, one selected (payment method, account type) --- */
+.payment-method-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.payment-method-item {
+  flex: 0 0 calc(20% - 12px);
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  border: none;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.payment-method-item:hover {
+  background: rgba(0,0,0,0.02);
+  transform: translateY(-2px);
+}
+
+.payment-method-item .icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-sm);
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.payment-method-item:has(input:focus-visible) .icon-wrapper { outline: 2px solid var(--tmr-focus-border); outline-offset: 2px; }   /* the radio is hidden: its ring is on the tile */
+
+.payment-method-item .label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-align: center;
+  overflow-wrap: normal;        /* wrap between words, never inside one ("NetBankin-g") */
+  word-break: normal;
+  hyphens: none;
+}
+@media (max-width: 575.98px) {
+  .payment-method-selector { gap: 4px; }
+  .payment-method-item { min-width: 0; flex: 1 1 0; padding: 12px 2px; }
+  .payment-method-item .label { font-size: 0.75rem; }
+}
+
+/* Selected State */
+.payment-method-item.active {
+  background: transparent;
+}
+
+.payment-method-item.active .icon-wrapper {
+  background-color: var(--color-secondary, #0F7657); /* same green as the primary buttons */
+  color: white;
+  transform: scale(1.1);
+}
+
+.payment-method-item.active .label {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
 [data-bs-theme="dark"] .payment-method-item {
   border-color: rgba(255,255,255,0.1);
   background: transparent;
@@ -1618,6 +1716,11 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
   background: rgba(255,255,255,0.1);
 }
 
+/* the rule above is as specific as the selected one and comes later, so the green fill has to be said again */
+[data-bs-theme="dark"] .payment-method-item.active .icon-wrapper {
+  background: var(--color-secondary, #0F7657);
+}
+
 [data-bs-theme="dark"] .payment-method-item:hover {
   background: rgba(255,255,255,0.04);
 }
@@ -1625,6 +1728,10 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
 [data-bs-theme="dark"] .payment-method-item.active {
   background: transparent;
 }
+/* three to a row on a phone */
+@media (max-width: 576px) { .payment-method-item { flex: 1 1 calc(33.333% - 12px); } }
+
+
 
 /* Responsive adjustment for small screens */
 
@@ -1737,7 +1844,7 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #718096;
+  color: #5c6675;
   text-decoration: none;
   flex: 1;
   height: 100%;
@@ -1937,7 +2044,7 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  border-radius: 16px;
+  border-radius: var(--r-lg);
   text-decoration: none;
   color: var(--bs-body-color);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1953,7 +2060,7 @@ html.is-mobile-app .sticky-action-bar .action-bar-content {
 .drawer-icon-badge {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--r-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2589,7 +2696,7 @@ main p a:not(.btn):not(.nav-link):not(.badge):not(.category-title-link) {
 .panel {
   background: var(--bs-card-bg, #ffffff);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
+  border-radius: var(--r-lg);
   padding: 20px;
 }
 [data-bs-theme="dark"] .panel {
@@ -2727,13 +2834,14 @@ html body.has-sidebar .table-responsive .tmr-table.table > tbody > tr > td.tmr-a
 
 /* ── Contrast in dark mode ─────────────────────────────────────────────────────────────────────────────────────
    The semantic colours are light in dark mode, so Bootstrap's white badge text would be almost invisible on them,
-   and the sidebar's hover "+ Add" used the deep light-mode green. */
+   and the sidebar's hover "+ Add" used the deep light-mode green.
+   A faint badge (bg-opacity-10) is left alone: its text is already the colour itself, and dark text would vanish. */
 [data-bs-theme="dark"] .text-bg-success,
 [data-bs-theme="dark"] .text-bg-danger,
 [data-bs-theme="dark"] .text-bg-warning,
-[data-bs-theme="dark"] .badge.bg-success,
-[data-bs-theme="dark"] .badge.bg-danger,
-[data-bs-theme="dark"] .badge.bg-warning {
+[data-bs-theme="dark"] .badge.bg-success:not(.bg-opacity-10),
+[data-bs-theme="dark"] .badge.bg-danger:not(.bg-opacity-10),
+[data-bs-theme="dark"] .badge.bg-warning:not(.bg-opacity-10) {
   color: #15201b !important;
 }
 /* the dark-mode info colour is a mid-tone teal, which white text reads best on */
@@ -2859,10 +2967,13 @@ input:not(.border-0):focus-visible, select:not(.border-0):focus-visible,
 /* Phase 7: touch targets. The look stays as it is (chips are 31px high like everywhere in the app); an invisible area around
    small controls reaches 44px, and the few controls that are really tiny get a little more size. Phones and tablets only. */
 @media (pointer: coarse) {
-  .tmr-toolbar-btn, .btn-sm, .btn-close, .tmr-chip, .btn-link { position: relative; }
-  .tmr-toolbar-btn::after, .btn-sm::after, .btn-close::after, .tmr-chip::after, .btn-link::after {
+  .tmr-toolbar-btn, .btn-sm, .btn-close, button.tmr-chip, .tmr-chip-value-btn, .tmr-chip-remove-btn, .btn-link { position: relative; }
+  .tmr-toolbar-btn::after, .btn-sm::after, .btn-close::after, button.tmr-chip::after, .btn-link::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+    border: 0; margin: 0;   /* a dropdown button's caret borders would otherwise be drawn around this invisible area */
   }
+  /* a filter pill holds two buttons: each gets its own taller area (a layer over the whole pill swallowed their taps) */
+  .tmr-chip-value-btn::after, .tmr-chip-remove-btn::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
   .form-check:not(.form-switch):not(.form-check-inline) { padding-left: 2rem; }
   .form-check:not(.form-switch) .form-check-input { width: 1.4rem; height: 1.4rem; margin-top: .1rem; margin-left: -2rem; }
   .form-switch { padding-left: 3.4rem; }
@@ -2905,7 +3016,8 @@ table th, table td { vertical-align: middle; }
 /* ==========================================================================
    Radius scale: every rounded shape takes one of these (see docs/private/radius-audit.md)
      --r-xs   small marks: checkbox, kbd, count badges
-     --r-sm   controls: inputs, buttons, toolbar and icon buttons, list rows
+     --r-sm   controls: buttons and icon buttons, list rows
+     --r-input  text fields, textareas, dropdowns, search and toolbar controls
      --r-md   menus, popovers, tiles
      --r-lg   cards and modals
      --r-xl   bottom sheets, toasts, floating bars
@@ -2916,8 +3028,10 @@ table th, table td { vertical-align: middle; }
 :root {
   --r-xs: 4px;
   --r-sm: 8px;
+  --r-input: 10px;   /* text fields, textareas, dropdowns, and the toolbar controls that share their row */
   --r-md: 12px;
-  --r-lg: 18px;
+  --r-lg: 16px;
+  --bs-border-radius-xl: var(--r-lg);   /* Bootstrap .rounded-4 */
   --r-xl: 28px;
   --r-pill: 999px;
 }
@@ -2950,17 +3064,8 @@ table th, table td { vertical-align: middle; }
 
 /* Inputs: one radius for every text field, select and input-group segment (they were 6, 8 and 10px). Set through Bootstrap's own variable so
    the squared inner edges of input groups keep working. */
-.form-control, .form-select, .input-group-text { --bs-border-radius: var(--r-sm); }
-
-/* Continuous ("squircle") corners, the curve Apple uses: it eases into the straight edge instead of meeting it at a hard angle, so large
-   rounded shapes look softer and more finished. Chromium 139+ and other engines that support corner-shape; anything older keeps the
-   plain round corner at the same radius. Pills and circles stay round: a squircle on them would flatten the ends. */
-@supports (corner-shape: squircle) {
-  .card, .modal-content, .dropdown-menu, .offcanvas-bottom.mobile-bottom-sheet,
-  .form-control, .form-select, .input-group-text, .tmr-search-input, .tmr-toolbar-btn, .tmr-add-filter-btn {
-    corner-shape: squircle;
-  }
-}
+.form-control, .form-select, .input-group-text { --bs-border-radius: var(--r-input); }
+.form-control.form-control-xl { border-radius: var(--r-input) !important; }
 
 /* Add and edit forms: one spec. Every full-page form shares the same width, label, field and spacing, so moving between them feels like one app.
    The form card (or its wrapper) carries .tmr-form and its column carries .tmr-form-col. */
@@ -2977,7 +3082,7 @@ table th, table td { vertical-align: middle; }
 /* A narrow dropdown at the right edge of a form row (Category beside Date on a phone) opens leftwards so the panel stays on screen. */
 
 
-/* Close buttons, header bands and the sheet logo sit inside a modal or sheet, so their corners follow its 18px curve (outer radius minus the gap).
+/* Close buttons, header bands and the sheet logo sit inside a modal or sheet, so their corners follow its curve (outer radius minus the gap).
    The X stays centred on the title row, which matters more than equal insets because it has no visible background. */
 .modal-content .btn-close { border-radius: calc(var(--r-lg) - 8px); }
 .mobile-bottom-sheet .offcanvas-header img { border-radius: calc(var(--r-lg) - 7px) !important; }
@@ -2994,3 +3099,12 @@ html.tmr-pointer[data-bs-theme="dark"] .btn:focus-visible { outline: none !impor
 /* A page title keeps the heading's bold weight: the inner .h3/.h4 span (month switcher, info button layouts) would otherwise reset it to Bootstrap's 500,
    which made Expenses, Income and All Transactions look lighter than Subscriptions and the other primary pages. */
 h1.fw-bold > .h1, h1.fw-bold > .h2, h1.fw-bold > .h3, h1.fw-bold > .h4 { font-weight: inherit; }
+
+/* ── What is behind an open sheet, dialog or phone drawer, on a dark page ──
+   The page is nearly as dark as the sheet already, so the light theme's thin veil does not tell them apart: dim the page much
+   further and give the sheet an edge. */
+[data-bs-theme="dark"] .offcanvas-backdrop.show { opacity: 0.68; }
+[data-bs-theme="dark"] .modal-backdrop.show { opacity: 0.74; }
+[data-bs-theme="dark"] :is(.mobile-filter-backdrop, .tmr-popover-backdrop, .why-we-ask-sheet) { background: rgba(0, 0, 0, 0.68); }
+[data-bs-theme="dark"] :is(.modal .modal-content, .offcanvas.offcanvas-bottom) { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1.5rem 4rem rgba(0, 0, 0, 0.6); }
+@media (max-width: 767.98px) { [data-bs-theme="dark"] .tmr-popover-menu.tmr-drawer { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) !important; } }

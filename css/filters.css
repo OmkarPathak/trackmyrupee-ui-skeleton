@@ -97,7 +97,7 @@
 .tmr-toolbar-btn {
   height: 38px;
   padding: 0 14px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-input);
   border: 1px solid var(--bs-border-color);
   background-color: var(--bs-body-bg);
   font-size: 0.875rem;
@@ -127,7 +127,7 @@
 
 .tmr-add-filter-btn {
   border: 1.5px dashed var(--bs-border-color);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-input);
   background-color: transparent;
   color: var(--bs-body-color);
   font-weight: 600;
@@ -168,7 +168,7 @@
   height: 38px;
   padding-left: 36px;
   padding-right: 34px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-input);
   border: 1px solid var(--bs-border-color);
   background: var(--bs-body-bg);
   font-size: 0.875rem;
@@ -362,7 +362,7 @@
   position: absolute;
   z-index: 1050;
   background: var(--bs-body-bg);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--bs-border-color);
   box-shadow: var(--tmr-filter-popover-shadow);
   min-width: 240px;
@@ -633,7 +633,7 @@
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
-    border-radius: 20px !important;
+    border-radius: var(--r-lg) !important;
     box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22), 0 4px 15px rgba(0, 0, 0, 0.12) !important;
     animation: tmrSlideUp 0.18s ease-out;
     /* Must sit cleanly above bottom navigation and back/forward browser controls */
@@ -709,3 +709,56 @@ button.tmr-popover-item { width: 100%; border: 0; background: transparent; text-
 .tmr-section-label { display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; color: var(--bs-secondary-color); user-select: none; }
 .tmr-popover-menu { text-align: left; }
 .tmr-toolbar-container { position: static; }
+
+/* ── The phone's one filter sheet . The list scrolls; the title and the buttons stay. ── */
+.tmr-popover-menu.tmr-filter-sheet { overflow: hidden !important; }
+.tmr-filter-sheet .tmr-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem 1rem .9rem; }
+/* one row per filter, opening to its options: the sheet stays short and nothing scrolls sideways */
+.tmr-filter-sheet .tmr-sheet-group + .tmr-sheet-group { border-top: 1px solid rgba(var(--bs-body-color-rgb), .06); }
+.tmr-popover-menu.tmr-filter-sheet .tmr-sheet-foot { border-top: 1px solid rgba(var(--bs-body-color-rgb), .06); }
+.tmr-filter-sheet .tmr-sheet-head { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--bs-body-color); text-align: left; }
+.tmr-filter-sheet .tmr-sheet-label { flex: none; font-weight: 600; }
+.tmr-filter-sheet .tmr-sheet-chosen { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: var(--color-success-text, #0F7657); }
+.tmr-filter-sheet .tmr-sheet-head .bi { color: var(--bs-secondary-color); transition: transform .2s; }
+.tmr-filter-sheet .tmr-sheet-head[aria-expanded="true"] .bi { transform: rotate(180deg); }
+.tmr-filter-sheet .tmr-sheet-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .25s ease, opacity .2s ease, visibility 0s linear .25s; }
+.tmr-filter-sheet .tmr-sheet-panel.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows .25s ease, opacity .2s ease .05s; }
+.tmr-filter-sheet .tmr-sheet-panel > div { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .tmr-filter-sheet .tmr-sheet-panel, .tmr-filter-sheet .tmr-sheet-panel.open, .tmr-filter-sheet .tmr-sheet-head .bi { transition: none; } }
+.tmr-filter-sheet .tmr-sheet-options { display: flex; flex-wrap: wrap; gap: .5rem; padding: .1rem 0 .8rem; }
+/* the same pills as .tmr-pill */
+.tmr-filter-sheet .tmr-sheet-chip { height: 32px; min-height: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; background: var(--bs-tertiary-bg); color: var(--bs-secondary-color); border: 1px solid rgba(0,0,0,.06); }
+.tmr-filter-sheet .tmr-sheet-chip[aria-pressed="true"] { background: var(--color-secondary, #0F7657); border-color: var(--color-secondary, #0F7657); color: #fff; }   /* the primary button's green, in both themes */
+.tmr-filter-sheet .tmr-sheet-foot { flex: none; gap: .75rem; padding: .6rem 1.1rem; background: var(--bs-body-bg); }
+
+
+/* ── Every filter, sort and time drawer on a phone: the same shape as the More and Add sheets, and one text size ── */
+@media (max-width: 767.98px) {
+  .tmr-popover-menu.tmr-drawer, .is-mobile-app .tmr-popover-menu.tmr-drawer {
+    left: 0 !important; right: 0 !important; bottom: 0 !important; max-width: none !important;
+    max-height: calc(100vh - 1.5rem) !important; max-height: calc(100dvh - 1.5rem) !important;
+    border: 0; border-radius: var(--r-xl) var(--r-xl) 0 0 !important; box-shadow: none !important;
+    background: var(--color-surface, var(--bs-body-bg));
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  .tmr-drawer-head { position: sticky; top: 0; z-index: 2; flex: none; background: var(--color-surface, var(--bs-body-bg)); }
+  .tmr-drawer-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .4rem 1rem .6rem 1.1rem; }
+  .tmr-drawer .tmr-drawer-title { font-size: calc(1.3rem + .6vw) !important; font-weight: 700; line-height: 1.2; }   /* as a page title */
+  .tmr-drawer .btn-close-drawer { flex: none; }
+  /* one size for everything under the title */
+  .tmr-drawer :is(span, div, button, input, label, li, a) { font-size: .9rem !important; }
+  .tmr-drawer.tmr-filter-sheet button.tmr-sheet-chip { font-size: .8rem !important; }   /* pills keep the size they have on the page */
+  .tmr-drawer .tmr-popover-header, .tmr-drawer .tmr-popover-footer,
+  .tmr-drawer .tmr-popover-section-header, .tmr-drawer .tmr-sheet-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .tmr-drawer .tmr-popover-list { max-height: none; }
+  /* one row for every list (time, sort, values): same height, weight and highlight, text in line with the title */
+  .tmr-popover-menu.tmr-drawer { padding-top: 0; padding-left: 0; padding-right: 0; }
+  .tmr-popover-menu.tmr-drawer .tmr-popover-item { display: flex; align-items: center; min-height: 48px; margin: 0 .6rem; padding: 0 .5rem; border-radius: var(--r-md); font-weight: 500; }
+  .tmr-popover-menu.tmr-drawer button.tmr-popover-item { width: calc(100% - 1.2rem); }
+  .tmr-popover-menu.tmr-drawer .tmr-popover-item.selected { font-weight: 700; }
+  .tmr-popover-menu.tmr-drawer .tmr-popover-item :is(.tmr-item-main, .tmr-item-label, .tmr-item-range) { font-weight: inherit; }
+  .tmr-popover-menu.tmr-drawer .tmr-popover-item .tmr-item-main { width: 100%; }
+  .tmr-drawer .tmr-drawer-title { margin-right: auto; }
+  /* compact buttons, only as wide as their words (the app's button classes set their own size with !important) */
+  .tmr-drawer .tmr-sheet-foot .btn { min-height: 36px; padding: .35rem 1rem !important; font-size: .875rem !important; }
+}

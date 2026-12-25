@@ -54,14 +54,76 @@
                 <div class="empty-state d-none" id="pt-empty-filter"><div class="empty-icon"><i class="bi bi-funnel"></i></div><h2>No matches</h2><p>Try a different search or clear the filters.</p><button class="btn btn-action-outline" id="pt-clear" type="button">Clear filters</button></div>
             </div></div>
 
-            <h2 class="h5 fw-bold mb-3">2. Empty state</h2>
+            <h2 class="h5 fw-bold mb-2">2. Table on a computer, cards on a phone</h2>
+            <p class="text-secondary mb-3">Narrow the window to see the cards. On a phone the whole card opens its menu; the account link still works on its own.</p>
+            <div class="mb-4">
+                <div class="d-none d-md-block table-responsive" tabindex="0" role="region" aria-label="Transactions"><table class="table align-middle mb-0"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th>Paid by</th><th class="text-end">Amount</th></tr></thead><tbody><tr><td>22 Dec</td><td>Weekly groceries and home supplies</td><td>Food</td><td>Bank account</td><td><span class="payment-badge pay-upi">UPI</span></td><td class="text-end fw-semibold text-danger">−₹2,350</td></tr><tr><td>22 Dec</td><td>Cab to airport</td><td>Travel</td><td>Cash wallet</td><td><span class="payment-badge pay-cash">Cash</span></td><td class="text-end fw-semibold text-danger">−₹650</td></tr><tr><td>21 Dec</td><td>Salary</td><td>Income</td><td>Bank account</td><td><span class="payment-badge pay-netbanking">NetBanking</span></td><td class="text-end fw-semibold text-success">+₹1,25,000</td></tr><tr><td>21 Dec</td><td>Movie night</td><td>Fun</td><td>Credit card</td><td><span class="payment-badge pay-credit-card">Credit Card</span></td><td class="text-end fw-semibold text-danger">−₹1,000</td></tr></tbody></table></div>
+                <div class="d-md-none">
+                    <div class="tmr-day-head"><span>22 Dec, 2026</span><span>−₹3,000</span></div>
+                    <div class="tmr-day mb-3">
+                        <div class="tmr-edge card expense-card position-relative mb-2"><div class="card-body"><div class="mobile-card-inner">
+                            <div class="category-icon-container"><i class="bi bi-cup-hot" aria-hidden="true"></i></div>
+                            <div class="min-width-0 px-2">
+                                <div class="fw-semibold text-body-emphasis tmr-tx-title">Weekly groceries and home supplies</div>
+                                <div class="text-muted tmr-tx-meta tmr-tx-route"><span>Food &middot;</span><span class="tmr-tx-accounts"><a class="tmr-account-link text-reset" href="accounts.html"><span class="tmr-account-name">Bank account</span></a></span></div>
+                            </div>
+                            <div class="text-end d-flex flex-column align-items-end gap-1"><div class="fw-bold text-danger">−₹2,350</div><span class="payment-badge pay-upi">UPI</span></div>
+                            <div class="dropdown">
+                                <button class="tmr-tx-menu" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions for Weekly groceries and home supplies"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0"><li><button class="dropdown-item gap-2" type="button"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></li><li><button class="dropdown-item gap-2 text-danger" type="button"><i class="bi bi-trash" aria-hidden="true"></i>Delete</button></li></ul>
+                            </div>
+                        </div></div></div>
+                        <div class="tmr-edge card expense-card position-relative mb-2"><div class="card-body"><div class="mobile-card-inner">
+                            <div class="category-icon-container"><i class="bi bi-car-front" aria-hidden="true"></i></div>
+                            <div class="min-width-0 px-2">
+                                <div class="fw-semibold text-body-emphasis tmr-tx-title">Cab to airport</div>
+                                <div class="text-muted tmr-tx-meta tmr-tx-route"><span>Travel &middot;</span><span class="tmr-tx-accounts"><a class="tmr-account-link text-reset" href="accounts.html"><span class="tmr-account-name">Cash wallet</span></a></span></div>
+                            </div>
+                            <div class="text-end d-flex flex-column align-items-end gap-1"><div class="fw-bold text-danger">−₹650</div><span class="payment-badge pay-cash">Cash</span></div>
+                            <div class="dropdown">
+                                <button class="tmr-tx-menu" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions for Cab to airport"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0"><li><button class="dropdown-item gap-2" type="button"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></li><li><button class="dropdown-item gap-2 text-danger" type="button"><i class="bi bi-trash" aria-hidden="true"></i>Delete</button></li></ul>
+                            </div>
+                        </div></div></div>
+                    </div>
+                    <div class="tmr-day-head"><span>21 Dec, 2026</span><span>+₹1,24,000</span></div>
+                    <div class="tmr-day mb-3">
+                        <div class="tmr-edge card expense-card position-relative mb-2"><div class="card-body"><div class="mobile-card-inner">
+                            <div class="category-icon-container"><i class="bi bi-wallet2" aria-hidden="true"></i></div>
+                            <div class="min-width-0 px-2">
+                                <div class="fw-semibold text-body-emphasis tmr-tx-title">Salary</div>
+                                <div class="text-muted tmr-tx-meta tmr-tx-route"><span>Income &middot;</span><span class="tmr-tx-accounts"><a class="tmr-account-link text-reset" href="accounts.html"><span class="tmr-account-name">Bank account</span></a></span></div>
+                            </div>
+                            <div class="text-end d-flex flex-column align-items-end gap-1"><div class="fw-bold text-success">+₹1,25,000</div><span class="payment-badge pay-netbanking">NetBanking</span></div>
+                            <div class="dropdown">
+                                <button class="tmr-tx-menu" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions for Salary"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0"><li><button class="dropdown-item gap-2" type="button"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></li><li><button class="dropdown-item gap-2 text-danger" type="button"><i class="bi bi-trash" aria-hidden="true"></i>Delete</button></li></ul>
+                            </div>
+                        </div></div></div>
+                        <div class="tmr-edge card expense-card position-relative mb-2"><div class="card-body"><div class="mobile-card-inner">
+                            <div class="category-icon-container"><i class="bi bi-film" aria-hidden="true"></i></div>
+                            <div class="min-width-0 px-2">
+                                <div class="fw-semibold text-body-emphasis tmr-tx-title">Movie night</div>
+                                <div class="text-muted tmr-tx-meta tmr-tx-route"><span>Fun &middot;</span><span class="tmr-tx-accounts"><a class="tmr-account-link text-reset" href="accounts.html"><span class="tmr-account-name">Credit card</span></a></span></div>
+                            </div>
+                            <div class="text-end d-flex flex-column align-items-end gap-1"><div class="fw-bold text-danger">−₹1,000</div><span class="payment-badge pay-credit-card">Credit Card</span></div>
+                            <div class="dropdown">
+                                <button class="tmr-tx-menu" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions for Movie night"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0"><li><button class="dropdown-item gap-2" type="button"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></li><li><button class="dropdown-item gap-2 text-danger" type="button"><i class="bi bi-trash" aria-hidden="true"></i>Delete</button></li></ul>
+                            </div>
+                        </div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="h5 fw-bold mb-3">3. Empty state</h2>
             <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4"><div class="empty-state">
                 <div class="empty-icon"><i class="bi bi-bullseye"></i></div><h2>No savings goals yet</h2>
                 <p>Set up a goal to track your savings for a vacation, an emergency fund or a new gadget.</p>
                 <a href="#" class="btn btn-action-primary"><i class="bi bi-plus-lg me-1"></i>Create your first goal</a>
             </div></div></div>
 
-            <h2 class="h5 fw-bold mb-3">3. Skeleton loading</h2>
+            <h2 class="h5 fw-bold mb-3">4. Skeleton loading</h2>
             <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
                 <button class="btn btn-action-outline mb-3" id="pt-load">Simulate loading</button>
                 <div id="pt-skel" class="d-none">
@@ -72,7 +134,7 @@
                 <div id="pt-real"><div class="list-row"><div class="list-icon bg-success bg-opacity-10 text-success"><i class="bi bi-wallet2"></i></div><div class="list-main"><div class="list-title">Salary</div><div class="list-meta">21 Dec · Income</div></div><div class="fw-semibold text-success">+₹1,25,000</div></div></div>
             </div></div>
 
-            <h2 class="h5 fw-bold mb-3">4. Confirm delete + toast on a list row</h2>
+            <h2 class="h5 fw-bold mb-3">5. Confirm delete + toast on a list row</h2>
             <div class="card border-0 shadow-sm rounded-4 mb-4"><div class="card-body p-4">
                 <div class="list-row" id="pt-row"><div class="list-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-arrow-repeat"></i></div><div class="list-main"><div class="list-title">Netflix</div><div class="list-meta">Monthly · ₹649</div></div>
                     <button class="btn btn-sm btn-outline-secondary" id="pt-del" data-confirm="Delete the Netflix subscription? This cannot be undone." data-confirm-title="Delete subscription" aria-label="Delete Netflix subscription"><i class="bi bi-trash" aria-hidden="true"></i></button></div>

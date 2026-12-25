@@ -21,7 +21,8 @@
  *   });
  *
  * Every dropdown has a search box (type to narrow, Enter picks the first match); filter option: search:false hides it.
- * Keyboard: Arrow keys move in menus, Enter/Space select, Escape closes and returns focus. Phones get bottom sheets.
+ * Keyboard: Arrow keys move in menus, Enter/Space select, Escape closes and returns focus. On a phone every menu is a
+ * bottom drawer, and "+ Filter" opens one drawer with all the filters: nothing changes until "Show results".
  */
 (function () {
   'use strict';
@@ -29,6 +30,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s, r) { return typeof s === 'string' ? (r || document).querySelector(s) : s; }
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function isPhone() { return window.matchMedia('(max-width: 767.98px)').matches; }
   function daysAgo(n) { var d = new Date(); d.setDate(d.getDate() - n); return d; }
 
   /* Ready-made period options. range() returns [from, to] as YYYY-MM-DD (null = open). */
@@ -187,8 +189,14 @@
       var pop = document.createElement('div');
       pop.className = 'tmr-popover-menu'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', title);
       pop.innerHTML = bodyHtml + (footerHtml || '');
-      var back = null;
-      if (window.matchMedia('(max-width: 767.98px)').matches) { back = document.createElement('div'); back.className = 'tmr-popover-backdrop'; document.body.appendChild(back); back.addEventListener('click', function () { closePop(true); }); }
+      var back = null, phone = isPhone();
+      if (phone) {   // dressed like the More and Add sheets: handle, title, round close button
+        pop.classList.add('tmr-drawer'); pop.setAttribute('aria-modal', 'true');
+        pop.insertAdjacentHTML('afterbegin', '<div class="tmr-drawer-head"><div class="drawer-handle-pill" aria-hidden="true"></div><div class="tmr-drawer-bar"><span class="tmr-drawer-title">' + esc(title) + '</span>' +
+          '<button type="button" class="btn-close-drawer" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div></div>');
+        pop.querySelector('.btn-close-drawer').addEventListener('click', function (e) { e.stopPropagation(); closePop(true); });
+      }
+      if (phone) { back = document.createElement('div'); back.className = 'tmr-popover-backdrop'; document.body.appendChild(back); back.addEventListener('click', function () { closePop(true); }); }
       (back ? document.body : root).appendChild(pop);   // phones: attach to <body> so no parent stacking context can put the backdrop above the sheet
       if (!back) {
         var tb = trigger.getBoundingClientRect(), rb = root.getBoundingClientRect();
@@ -201,6 +209,13 @@
       var items = function () { return Array.prototype.slice.call(pop.querySelectorAll('.tmr-popover-item')); };
       pop.addEventListener('keydown', function (e) {
         var it = items(), i = it.indexOf(document.activeElement);
+        if (e.key === 'Tab' && phone) {   // the drawer covers the page: keep Tab inside it
+          var f = Array.prototype.filter.call(pop.querySelectorAll('button, input'), function (x) { return x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.offsetParent; });
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+          return;
+        }
+        if (!it.length && e.key !== 'Escape') return;
         if (e.key === 'ArrowDown') { e.preventDefault(); (it[i + 1] || it[0]).focus(); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); (it[i - 1] || it[it.length - 1]).focus(); }
         else if (e.key === 'Home' && i >= 0) { e.preventDefault(); it[0].focus(); }
@@ -208,7 +223,7 @@
         else if (e.key === 'Escape') { e.stopPropagation(); closePop(true); }
         else if (e.key === 'Tab' && !pop.contains(e.relatedTarget || document.activeElement)) closePop(false);
       });
-      var first = (focusSel && pop.querySelector(focusSel)) || pop.querySelector('.tmr-popover-item.selected') || pop.querySelector('.tmr-popover-item, input');
+      var first = (!phone && focusSel && pop.querySelector(focusSel)) || pop.querySelector('.tmr-popover-item.selected') || pop.querySelector('.tmr-popover-item, .tmr-sheet-head, input');
       if (first) first.focus();
       return pop;
     }
@@ -227,12 +242,47 @@
     }
     function openSort() {
       var b = sorts.map(function (o) { return itemHtml({ value: o.key, label: o.label }, o.key === state.sort, 'menuitemradio'); }).join('');
-      open(el.sortBtn, 'Sort order', '<div class="tmr-popover-list" role="menu">' + b + '</div>', '', function (e) {
+      open(el.sortBtn, 'Sort by', '<div class="tmr-popover-list" role="menu">' + b + '</div>', '', function (e) {
         var it = e.target.closest('.tmr-popover-item'); if (!it) return;
         state.sort = it.getAttribute('data-value'); closePop(true); apply();
       });
     }
+    /* A phone: every filter in one drawer, one section open at a time. Choices are a draft until "Show results" ("Clear all" is immediate). */
+    function openSheet() {
+      var draft = {}; filters.forEach(function (f) { if ((state.f[f.key] || []).length) draft[f.key] = state.f[f.key].slice(); });
+      var openKey = (filters.filter(function (f) { return draft[f.key]; })[0] || filters[0]).key;
+      function chosen(f) { return f.options.filter(function (o) { return (draft[f.key] || []).indexOf(o.value) > -1; }).map(function (o) { return o.label; }).join(', '); }
+      function total() { var kept = state.f; state.f = draft; var n = rows().filter(function (r) { return matches(r); }).length; state.f = kept; return n; }
+      var body = '<div class="tmr-sheet-body">' + filters.map(function (f, i) {
+        var on = f.key === openKey, pid = id + '-sheet-' + i;
+        return '<div class="tmr-sheet-group" data-key="' + esc(f.key) + '"><button type="button" class="tmr-sheet-head" aria-expanded="' + on + '" aria-controls="' + pid + '"><span class="tmr-sheet-label">' + esc(f.label) + '</span>' +
+          '<span class="tmr-sheet-chosen">' + esc(chosen(f)) + '</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+          '<div class="tmr-sheet-panel' + (on ? ' open' : '') + '" id="' + pid + '" role="group" aria-label="' + esc(f.label) + '"><div><div class="tmr-sheet-options">' + f.options.map(function (o) {
+            return '<button type="button" class="btn btn-sm rounded-pill fw-semibold px-3 text-nowrap tmr-sheet-chip" aria-pressed="' + ((draft[f.key] || []).indexOf(o.value) > -1) + '" data-value="' + esc(o.value) + '">' + esc(o.label) + '</button>';
+          }).join('') + '</div></div></div></div>';
+      }).join('') + '</div>';
+      var foot = '<div class="tmr-popover-footer tmr-sheet-foot"><button type="button" class="btn btn-action-cancel tmr-sheet-clear">Clear all</button><button type="button" class="btn btn-action-primary tmr-sheet-apply"></button></div>';
+      var pop = open(el.addBtn, 'Filter', body, foot, function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var g = b.closest('.tmr-sheet-group');
+        if (b.classList.contains('tmr-sheet-head')) {
+          var show = b.getAttribute('aria-expanded') !== 'true';
+          pop.querySelectorAll('.tmr-sheet-head').forEach(function (h) { var on = show && h === b; h.setAttribute('aria-expanded', String(on)); h.nextElementSibling.classList.toggle('open', on); });
+        } else if (b.classList.contains('tmr-sheet-chip')) {
+          var f = fdef(g.getAttribute('data-key')), v = b.getAttribute('data-value'), sel = draft[f.key] || [], had = sel.indexOf(v) > -1;
+          sel = had ? sel.filter(function (x) { return x !== v; }) : (f.multi ? sel.concat(v) : [v]);
+          if (sel.length) draft[f.key] = sel; else delete draft[f.key];
+          g.querySelectorAll('.tmr-sheet-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(sel.indexOf(c.getAttribute('data-value')) > -1)); });
+          g.querySelector('.tmr-sheet-chosen').textContent = chosen(f); label();
+        } else if (b.classList.contains('tmr-sheet-clear')) { state.f = {}; closePop(true); apply(); }
+        else if (b.classList.contains('tmr-sheet-apply')) { state.f = draft; closePop(true); apply(); }
+      });
+      pop.classList.add('tmr-filter-sheet');
+      function label() { var n = total(); pop.querySelector('.tmr-sheet-apply').textContent = 'Show ' + n + (n === 1 ? ' result' : ' results'); }
+      label();
+    }
     function openAdd() {
+      if (isPhone()) { openSheet(); return; }
       function body(q) {
         var h = filters.filter(function (f) { return !q || f.label.toLowerCase().indexOf(q.toLowerCase()) > -1; }).map(function (f) {
           var n = (state.f[f.key] || []).length;
@@ -242,7 +292,7 @@
         return h || '<div class="tmr-popover-empty" role="status">No matches</div>';
       }
       var head = '<div class="tmr-popover-header"><input type="search" class="tmr-popover-search" placeholder="Search filters" aria-label="Search filters" autocomplete="off"></div>';
-      var pop = open(el.addBtn, 'Add filter', head + '<div class="tmr-popover-list" role="menu">' + body('') + '</div>', '', function (e) {
+      var pop = open(el.addBtn, 'Filter', head + '<div class="tmr-popover-list" role="menu">' + body('') + '</div>', '', function (e) {
         var it = e.target.closest('.tmr-popover-item'); if (it) openFilter(it.getAttribute('data-key'), el.addBtn);
       }, '.tmr-popover-search');
       var s = pop.querySelector('.tmr-popover-search');
@@ -258,10 +308,10 @@
         }).join('');
         return any ? h : '<div class="tmr-popover-empty" role="status">No matches</div>';
       }
-      var head = '<div class="tmr-popover-header-row"><span class="tmr-section-label">' + esc(f.label) + '</span></div>' +
+      var head = (isPhone() ? '' : '<div class="tmr-popover-header-row"><span class="tmr-section-label">' + esc(f.label) + '</span></div>') +
         (big ? '<div class="tmr-popover-header"><input type="search" class="tmr-popover-search" placeholder="Search ' + esc(f.label.toLowerCase()) + '" aria-label="Search ' + esc(f.label) + '" autocomplete="off"></div>' : '');
       var foot = '<div class="tmr-popover-footer"><button type="button" class="tmr-popover-footer-btn clear" data-act="pclear">Clear</button><button type="button" class="tmr-popover-footer-btn done" data-act="pdone">Done</button></div>';
-      var pop = open(trigger, f.label + ' filter', head + '<div class="tmr-popover-list" role="menu">' + body('') + '</div>' + foot, '', function (e) {
+      var pop = open(trigger, isPhone() ? f.label : f.label + ' filter', head + '<div class="tmr-popover-list" role="menu">' + body('') + '</div>' + foot, '', function (e) {
         var act = e.target.closest('[data-act]'), it = e.target.closest('.tmr-popover-item');
         if (act && act.getAttribute('data-act') === 'pclear') { delete state.f[key]; closePop(true); apply(); return; }
         if (act && act.getAttribute('data-act') === 'pdone') { closePop(true); return; }

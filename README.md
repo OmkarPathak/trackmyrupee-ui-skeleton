@@ -49,7 +49,9 @@ To make another public page (pricing, about, ...), copy `landing.html`, keep `<d
 
 ## Filtering, sorting, badges and pills
 
-Open `filters.html` for the live demo. One toolbar for every list page: search, period, **+ Filter**, sort, and removable filter chips. Every dropdown has its own search box. On phones the menus become bottom sheets.
+Open `filters.html` for the live demo. One toolbar for every list page: search, period, **+ Filter**, sort, and removable filter chips. Every dropdown has its own search box. On a phone every menu is a bottom drawer with a title and a close button, and **+ Filter** opens one drawer with all the filters: choices apply on **Show results**.
+
+![Filter drawer on a phone](docs/screenshots/filters-mobile-sheet.png)
 
 ```html
 <link rel="stylesheet" href="css/filters.css"> <link rel="stylesheet" href="css/badges.css">   <!-- badges.css is already in every app page -->
@@ -111,6 +113,24 @@ It exits non-zero if anything is found. One result is expected: the mobile botto
 
 Both are linked under **Design System** in the sidebar and More sheet. Delete that section from `js/config.js` (and the two pages) in a real app.
 
+## Shape and dark theme rules
+
+| Token | Radius | Use |
+|---|---|---|
+| `--r-xs` | 4px | Checkboxes, count badges |
+| `--r-sm` | 8px | Icon buttons, icon tiles |
+| `--r-input` | 10px | Text fields, dropdowns, search, toolbar controls |
+| `--r-md` | 12px | Menus, tiles |
+| `--r-lg` | 16px | Cards, dialogs (Bootstrap's `.rounded-4` follows it) |
+| `--r-xl` | 28px | Bottom drawers, toasts, floating bars |
+| `--r-pill` | full | Action buttons, pills |
+
+- Use the token, never a fixed number.
+- In the dark theme the page behind a dialog or drawer is dimmed much more than in light, and the dialog gets a thin edge. This is automatic.
+- **Choice tiles** (`.payment-method-selector`, in `styleguide.html`): an icon over a label, one selected, built on radio buttons.
+
+*Design in step with TrackMyRupee `main` at `f840522e` (25 December 2026).*
+
 ## Helpers: `js/ui.js`
 
 ```js
@@ -141,8 +161,10 @@ The confirm modal is created on first use, so there is nothing to add to your pa
 | `.page-header` (+ `.page-actions`) | Title + subtitle left, action buttons right; wraps on phones |
 | `.filter-bar` (+ `.filter-search`, `.tmr-chip-row` / `.tmr-chip`) | Search + filter chips in one rounded bar |
 | `.list-row` (+ `.list-icon`, `.list-main`, `.list-title`, `.list-meta`) | Icon badge, title/meta, amount |
+| `.tmr-day` + `.expense-card` (+ `.tmr-day-head`, `.tmr-tx-title`, `.tmr-tx-meta`, `.tmr-tx-menu`) | A list on a phone: one card per row under its day. The whole card opens its three-dot menu. Pair it with a table on wide screens ([screenshot](docs/screenshots/patterns-phone-list.png)) |
 | `.empty-state` (+ `.empty-icon`) | Centered empty or no-results message with a call to action |
 | `.skeleton-block` (+ `.skeleton-line`, `.skeleton-title`, `.skeleton-circle`) | Shimmer placeholders while loading |
+| `.skeleton-card` | Wrap placeholders in cards on a phone, so the page keeps its shape while loading |
 
 ## Adding a page
 

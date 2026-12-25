@@ -14,7 +14,7 @@ const BASE = process.argv[2] || 'http://localhost:8000';
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const pages = fs.readdirSync(path.join(__dirname, '..')).filter(f => f.endsWith('.html') && f !== 'page-template.html').map(f => f.replace('.html', ''));
 const desk = [['filter-menu', p => p.click('[data-act=add]'), 'filters'], ['sort-menu', p => p.click('[data-act=sort]'), 'filters'], ['period-menu', p => p.click('[data-act=period]'), 'filters'], ['search', p => p.click('#sidebarSearchTrigger')], ['user-menu', p => p.click('#sidebarUserDropdown')], ['add-menu', p => p.click('#tour-add-menu')]];
-const mob = [['more-sheet', p => p.click('.mobile-nav-item-more')], ['add-sheet', p => p.click('#global-fab')]];
+const mob = [['more-sheet', p => p.click('.mobile-nav-item-more')], ['add-sheet', p => p.click('#global-fab')], ['filter-drawer', p => p.click('[data-act=add]'), 'filters'], ['sort-drawer', p => p.click('[data-act=sort]'), 'filters']];
 (async () => {
   const b = await chromium.launch(); const found = {};
   async function check(label, page, vp, mobile, theme, fn) {
@@ -27,11 +27,11 @@ const mob = [['more-sheet', p => p.click('.mobile-nav-item-more')], ['add-sheet'
     r.violations.forEach(v => { (found[v.id] = found[v.id] || { help: v.help, hits: [] }).hits.push(`${label}: ${v.nodes[0].target.join(' ')}`); });
     await ctx.close();
   }
-  for (const theme of ['light', 'dark']) {
+  await Promise.all(['light', 'dark'].map(async theme => {
     for (const pg of pages) { await check(`${pg} desktop ${theme}`, pg, { width: 1440, height: 900 }, false, theme); await check(`${pg} phone ${theme}`, pg, { width: 390, height: 844 }, true, theme); }
     for (const [n, fn, pg] of desk) await check(`${pg || 'index'} ${n} ${theme}`, pg || 'index', { width: 1440, height: 900 }, false, theme, fn);
-    for (const [n, fn] of mob) await check(`index ${n} ${theme}`, 'index', { width: 390, height: 844 }, true, theme, fn);
-  }
+    for (const [n, fn, pg] of mob) await check(`${pg || 'index'} ${n} ${theme}`, pg || 'index', { width: 390, height: 844 }, true, theme, fn);
+  }));
   await b.close();
   const ids = Object.keys(found);
   if (!ids.length) { console.log('No axe violations.'); return; }
